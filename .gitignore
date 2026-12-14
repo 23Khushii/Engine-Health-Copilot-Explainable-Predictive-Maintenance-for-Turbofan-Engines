@@ -1,0 +1,40 @@
+# Virtual environment
+.venv/
+
+# Environment variables and secrets
+.env
+
+# Dataset files
+data/raw/*
+data/processed/*
+
+# Trained model artifacts
+models/*
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.onnx
+
+# Generated reports
+reports/figures/*
+
+# IDE settings
+.vscode/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Keep directory placeholders
+!.gitkeep
+
+# Testing artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
