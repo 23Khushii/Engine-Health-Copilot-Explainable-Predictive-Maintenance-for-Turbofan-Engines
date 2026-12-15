@@ -1,0 +1,3 @@
+# Health scoring development
+
+Nine configurations were compared on 400 aligned out-of-fold observations from 80 engines. H6 was selected on development results: Spearman 0.890866, critical detection 67/67, early critical alerts 0%, progression 0.99125. H6 caps the weighted composite at RUL health. H0 remains a baseline; the correlation improvement is marginal. Early means actual RUL >=100, critical means <=25. Selection is exploratory, not independent validation. Run `python -m src.health_scoring.experiment` and `python -m src.health_scoring.benchmark` for reproduction. Official evaluation is pending local execution.

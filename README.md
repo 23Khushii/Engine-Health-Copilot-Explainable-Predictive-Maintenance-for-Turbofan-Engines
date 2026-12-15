@@ -539,3 +539,7 @@ Selected predicted-RUL-conditioned symmetric residual intervals using 400 out-of
 ```
 
 These are empirical conformal-inspired intervals, not formal split-conformal guarantees. Models were selected on development data and refitted on all training engines; repeated engine observations are dependent. The official benchmark was previously evaluated for point prediction. No independent calibration cohort exists. Lower misses mean actual RUL below the lower bound; intervals are not safety guarantees or failure probabilities.
+
+## Engine health scoring
+
+H6 is the selected RUL-capped composite index. Development correlation 0.890866; critical detection 67/67; no early critical alerts. Official evaluation pending. See [development](docs/health_scoring_development.md) and [model card](docs/health_scoring_model_card.md).

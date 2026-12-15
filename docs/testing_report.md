@@ -66,3 +66,7 @@ Saved report audit independently recomputed feature and sensor importance, clipp
 
 ## Uncertainty
 User regression: 1094 passed, 33 existing warnings, 63.69 s. Saved interval audit: 4800 rows and 48 summaries reproduced. Four new inference tests supplied; full local regression pending.
+
+## Health scoring
+
+Initial local regression: 1,106 passed, 33 existing warnings. Refined scoring tests: 14 passed in isolated execution; full local regression pending (expected 1,112).
