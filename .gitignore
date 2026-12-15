@@ -67,3 +67,5 @@ coverage.xml
 
 # Training checkpoints
 *.ckpt
+
+/reports/FD001/lstm_smoke/
