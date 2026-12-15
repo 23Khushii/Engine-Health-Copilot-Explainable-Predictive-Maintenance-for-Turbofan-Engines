@@ -1,0 +1,154 @@
+{
+    "mode": "dry_run",
+    "source_study": "fd001_xgboost_optimization_v1",
+    "target_study": "fd001_xgboost_refinement_v1",
+    "data_fingerprint": "5a5ea7208eaef44174dc7ce7a97abcf0f0f5099321b8ddd2bdf97675494efb89",
+    "candidate_count": 0,
+    "skipped_count": 35,
+    "imported_count": 0,
+    "candidates": [],
+    "skipped": [
+        {
+            "source_trial": 0,
+            "reason": "reference_already_reproduced"
+        },
+        {
+            "source_trial": 1,
+            "reason": "feature_config_outside_search_space"
+        },
+        {
+            "source_trial": 2,
+            "reason": "feature_config_outside_search_space"
+        },
+        {
+            "source_trial": 3,
+            "reason": "duplicate_configuration"
+        },
+        {
+            "source_trial": 4,
+            "reason": "max_depth_outside_search_space"
+        },
+        {
+            "source_trial": 5,
+            "reason": "feature_config_outside_search_space"
+        },
+        {
+            "source_trial": 6,
+            "reason": "feature_config_outside_search_space"
+        },
+        {
+            "source_trial": 7,
+            "reason": "duplicate_configuration"
+        },
+        {
+            "source_trial": 8,
+            "reason": "max_depth_outside_search_space"
+        },
+        {
+            "source_trial": 9,
+            "reason": "rul_cap_outside_search_space"
+        },
+        {
+            "source_trial": 10,
+            "reason": "max_depth_outside_search_space"
+        },
+        {
+            "source_trial": 11,
+            "reason": "not_completed"
+        },
+        {
+            "source_trial": 12,
+            "reason": "duplicate_configuration"
+        },
+        {
+            "source_trial": 13,
+            "reason": "not_completed"
+        },
+        {
+            "source_trial": 14,
+            "reason": "duplicate_configuration"
+        },
+        {
+            "source_trial": 15,
+            "reason": "duplicate_configuration"
+        },
+        {
+            "source_trial": 16,
+            "reason": "feature_config_outside_search_space"
+        },
+        {
+            "source_trial": 17,
+            "reason": "reg_alpha_outside_search_space"
+        },
+        {
+            "source_trial": 18,
+            "reason": "duplicate_configuration"
+        },
+        {
+            "source_trial": 19,
+            "reason": "reg_lambda_outside_search_space"
+        },
+        {
+            "source_trial": 20,
+            "reason": "feature_config_outside_search_space"
+        },
+        {
+            "source_trial": 21,
+            "reason": "reg_alpha_outside_search_space"
+        },
+        {
+            "source_trial": 22,
+            "reason": "duplicate_configuration"
+        },
+        {
+            "source_trial": 23,
+            "reason": "not_completed"
+        },
+        {
+            "source_trial": 24,
+            "reason": "duplicate_configuration"
+        },
+        {
+            "source_trial": 25,
+            "reason": "feature_config_outside_search_space"
+        },
+        {
+            "source_trial": 26,
+            "reason": "duplicate_configuration"
+        },
+        {
+            "source_trial": 27,
+            "reason": "duplicate_configuration"
+        },
+        {
+            "source_trial": 28,
+            "reason": "not_completed"
+        },
+        {
+            "source_trial": 29,
+            "reason": "not_completed"
+        },
+        {
+            "source_trial": 30,
+            "reason": "feature_config_outside_search_space"
+        },
+        {
+            "source_trial": 31,
+            "reason": "rul_cap_outside_search_space"
+        },
+        {
+            "source_trial": 32,
+            "reason": "duplicate_configuration"
+        },
+        {
+            "source_trial": 33,
+            "reason": "duplicate_configuration"
+        },
+        {
+            "source_trial": 34,
+            "reason": "rul_cap_outside_search_space"
+        }
+    ],
+    "imported": [],
+    "target_total_trials": 12
+}

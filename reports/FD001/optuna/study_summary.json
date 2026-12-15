@@ -1,0 +1,11 @@
+{
+    "study_name": "fd001_xgboost_optimization_v1",
+    "total_trials": 35,
+    "completed_trials": 30,
+    "pruned_trials": 5,
+    "failed_trials": 0,
+    "running_trials": 0,
+    "waiting_trials": 0,
+    "best_trial_number": 22,
+    "best_objective_value": 32.26988546656138
+}

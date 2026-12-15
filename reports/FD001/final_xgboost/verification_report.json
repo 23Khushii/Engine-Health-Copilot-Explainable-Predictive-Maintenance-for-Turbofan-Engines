@@ -1,0 +1,126 @@
+{
+    "status": "PASSED",
+    "verified_at_utc": "2026-12-15T09:12:58.346604+00:00",
+    "model_version": "1.0.0",
+    "artifact_verification": {
+        "model": {
+            "status": "VERIFIED",
+            "sha256": "d110d46cbe7a6fe454611927ff226e0d5a35bfcebc42fd74ef75a39bc212e6b1",
+            "size_bytes": 15269918
+        },
+        "scaler": {
+            "status": "VERIFIED",
+            "sha256": "62cf7f817c5da7d9fb407f8416612ef1d242f7b5a070286bd1a3764f31643b4b",
+            "size_bytes": 4279
+        },
+        "preprocessing_config": {
+            "status": "VERIFIED",
+            "sha256": "87249799dec1f08846101ec35bd2b4cce2454ed2af4c75aac33b5f5c91343e71",
+            "size_bytes": 5697
+        }
+    },
+    "training_reproduction": {
+        "status": "PASSED",
+        "training_observations": 20631,
+        "training_engines": 100,
+        "number_of_trees": 1235,
+        "reproduction_training_time_seconds": 11.715873099979945,
+        "dataset_sha256": "a4ecf35b9737c05076bcebbd1323251fd0d968f15d9f560ffef3fbe68f1ed2f6",
+        "checks": [
+            {
+                "check": "Scaler mean reproduction",
+                "status": "PASSED",
+                "number_of_values": 76,
+                "maximum_absolute_difference": 0.0,
+                "mean_absolute_difference": 0.0,
+                "exact_match": true,
+                "rtol": 1e-06,
+                "atol": 1e-06
+            },
+            {
+                "check": "Scaler scale reproduction",
+                "status": "PASSED",
+                "number_of_values": 76,
+                "maximum_absolute_difference": 0.0,
+                "mean_absolute_difference": 0.0,
+                "exact_match": true,
+                "rtol": 1e-06,
+                "atol": 1e-06
+            },
+            {
+                "check": "Scaler variance reproduction",
+                "status": "PASSED",
+                "number_of_values": 76,
+                "maximum_absolute_difference": 0.0,
+                "mean_absolute_difference": 0.0,
+                "exact_match": true,
+                "rtol": 1e-06,
+                "atol": 1e-06
+            },
+            {
+                "check": "Preprocessing reproduction",
+                "status": "PASSED",
+                "number_of_values": 1567956,
+                "maximum_absolute_difference": 0.0,
+                "mean_absolute_difference": 0.0,
+                "exact_match": true,
+                "rtol": 1e-06,
+                "atol": 1e-06
+            },
+            {
+                "check": "Raw prediction reproduction",
+                "status": "PASSED",
+                "number_of_values": 20631,
+                "maximum_absolute_difference": 0.0,
+                "mean_absolute_difference": 0.0,
+                "exact_match": true,
+                "rtol": 1e-06,
+                "atol": 1e-06
+            },
+            {
+                "check": "End-to-end RUL reproduction",
+                "status": "PASSED",
+                "number_of_values": 20631,
+                "maximum_absolute_difference": 0.0,
+                "mean_absolute_difference": 0.0,
+                "exact_match": true,
+                "rtol": 1e-06,
+                "atol": 1e-06
+            },
+            {
+                "check": "Direct serialization round-trip",
+                "status": "PASSED",
+                "number_of_values": 20631,
+                "maximum_absolute_difference": 0.0,
+                "mean_absolute_difference": 0.0,
+                "exact_match": true,
+                "rtol": 1e-06,
+                "atol": 1e-06
+            }
+        ]
+    },
+    "model_loading_benchmark": {
+        "warmup_runs": 2,
+        "benchmark_runs": 10,
+        "mean_latency_ms": 562.95441,
+        "median_latency_ms": 560.79015,
+        "minimum_latency_ms": 539.9477,
+        "maximum_latency_ms": 594.6996,
+        "p95_latency_ms": 591.443085,
+        "p99_latency_ms": 594.048297,
+        "std_latency_ms": 16.106975160125508
+    },
+    "number_of_benchmark_records": 28,
+    "benchmark_device": "cpu",
+    "environment": {
+        "platform": "Windows-10-10.0.26100-SP0",
+        "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+        "python": "3.10.9",
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "scikit_learn": "1.7.2",
+        "xgboost": "2.1.4"
+    },
+    "official_test_evaluated": false,
+    "runtime_seconds": 135.5473503000103
+}

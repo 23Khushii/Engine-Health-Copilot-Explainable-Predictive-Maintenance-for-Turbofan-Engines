@@ -1,0 +1,17 @@
+{
+    "method": "median",
+    "source_trial": 31,
+    "number_of_folds": 5,
+    "fold_tree_counts": [
+        1534,
+        922,
+        1088,
+        2135,
+        1235
+    ],
+    "minimum_trees": 922,
+    "maximum_trees": 2135,
+    "mean_trees": 1382.8,
+    "median_trees": 1235,
+    "source_file_sha256": "59a68e6180d9aa1c33de8c2df4de0c2b4a9b39d9e4c2690651ba09274f34597e"
+}

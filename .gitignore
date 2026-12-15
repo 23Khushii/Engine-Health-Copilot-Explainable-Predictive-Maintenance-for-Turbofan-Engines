@@ -38,3 +38,27 @@ __pycache__/
 .coverage.*
 htmlcov/
 coverage.xml
+
+# Temporary experiment archives
+/*_reports.zip
+
+# Optuna local database
+/reports/**/optimization.db
+/reports/**/optimization.db-*
+
+# Preprocessing experiment cache
+/cache/
+
+@'
+
+# Temporary development archives
+/xgboost_testing_sources.zip
+/xgboost_experimental_tests.zip
+/xgboost_documentation.zip
+
+# Local backup files
+*.bak
+
+# Optimization lock files
+/reports/**/*.lock
+'@ | Add-Content .gitignore

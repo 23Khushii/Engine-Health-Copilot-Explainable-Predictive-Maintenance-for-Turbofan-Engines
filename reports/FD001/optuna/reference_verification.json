@@ -1,0 +1,28 @@
+{
+    "reference_trial": 0,
+    "passed": true,
+    "relative_tolerance": 0.0001,
+    "absolute_tolerance": 0.0001,
+    "metrics": {
+        "RMSE": {
+            "expected": 32.7873,
+            "observed": 32.78728476419062,
+            "passed": true
+        },
+        "MAE": {
+            "expected": 21.1163,
+            "observed": 21.116271016597747,
+            "passed": true
+        },
+        "Mean_NASA_Score": {
+            "expected": 1578.0622,
+            "observed": 1578.062228436352,
+            "passed": true
+        },
+        "Critical_RMSE": {
+            "expected": 5.4439,
+            "observed": 5.443888879019465,
+            "passed": true
+        }
+    }
+}

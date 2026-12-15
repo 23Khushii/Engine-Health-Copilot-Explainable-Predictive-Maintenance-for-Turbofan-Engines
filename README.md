@@ -1,11 +1,10 @@
-
 # Engine Health Copilot
 
 ### Explainable AI-Driven Predictive Maintenance for Turbofan Engines
 
 ![Python](https://img.shields.io/badge/Python-3.10-blue)
-![Tests](https://img.shields.io/badge/tests-29%20passed-brightgreen)
-![Coverage](https://img.shields.io/badge/coverage-64%25-yellow)
+![Tests](https://img.shields.io/badge/tests-1035%20passed-brightgreen)
+![Coverage](https://img.shields.io/badge/coverage-57%25-yellow)
 ![Dataset](https://img.shields.io/badge/Dataset-NASA%20C--MAPSS-orange)
 ![Status](https://img.shields.io/badge/Status-In%20Development-blue)
 
@@ -60,7 +59,7 @@ flowchart TD
 ```
 
 The architecture represents the planned end-to-end system.
-Currently, the data preprocessing foundation is implemented.
+Currently, the preprocessing foundation and XGBoost RUL prediction pipeline are implemented. LSTM and downstream components remain planned.
 
 ## Dataset
 
@@ -154,8 +153,7 @@ The reusable preprocessing pipeline implements:
 | Rolling window | 10 cycles |
 | RUL cap | 125 cycles |
 
-The RUL cap and rolling window are experimental modeling
-parameters and will be evaluated during model development.
+The initial configuration is retained for baseline reproduction. The selected XGBoost model uses F5 features and a 175-cycle cap.
 
 ### Data Leakage Prevention
 
@@ -168,7 +166,7 @@ parameters and will be evaluated during model development.
 
 ## Machine Learning Approach
 
-The following models and methods are planned.
+The baseline, XGBoost and Optuna components are implemented; the remaining methods are planned.
 
 | Component | Approach |
 |-----------|----------|
@@ -183,7 +181,7 @@ The following models and methods are planned.
 
 ## Evaluation Strategy
 
-Planned evaluation metrics include:
+Evaluation metrics include the following (uncertainty coverage is planned):
 
 - Root Mean Squared Error (RMSE).
 - Mean Absolute Error (MAE).
@@ -195,7 +193,19 @@ Planned evaluation metrics include:
 The NASA scoring function penalizes late failure predictions
 more heavily than early predictions.
 
-Model performance results will be added after Phase 2.
+### XGBoost development results
+
+Five-fold engine-group cross-validation on 80 development engines, with 400 retrospective evaluation points and uncapped evaluation labels:
+
+| Configuration | RMSE (cycles) | MAE (cycles) | Critical RMSE (RUL <= 25) |
+|---|---:|---:|---:|
+| Initial features, cap 125 | 41.9137 | — | — |
+| F5, cap 175 | 32.7873 | 21.1163 | 5.4439 |
+| Selected refinement trial 31 | 32.3565 | 20.7661 | 5.4805 |
+
+The selected configuration reduces development RMSE by 22.8% relative to the initial configuration under the same protocol. It uses 76 features, a 175-cycle cap and 1,235 trees in the final refit on all 100 training engines. These are model-selection results, not independent test-set performance. Official test metrics are pending.
+
+See [development methodology](docs/xgboost_development.md), [model card](docs/xgboost_model_card.md) and [testing report](docs/testing_report.md).
 
 ## Technology Stack
 
@@ -211,12 +221,12 @@ Model performance results will be added after Phase 2.
 - Joblib
 - Pytest
 - Git and GitHub
+- XGBoost
+- Optuna
 
 ### Planned Technologies
 
-- XGBoost
 - PyTorch
-- Optuna
 - SHAP
 - Ollama
 - LangChain
@@ -247,6 +257,10 @@ engine-health-copilot/
 |       |-- data_splitter.py
 |       |-- pipeline.py
 |
+|-- configs/
+|-- docs/
+|-- src/evaluation/
+|-- src/models/
 |-- models/
 |
 |-- tests/
@@ -341,6 +355,22 @@ Preprocessing artifacts are saved to:
 models/FD001/preprocessing/
 ```
 
+## Reproducing XGBoost
+
+From the project root, after preprocessing:
+
+```bash
+python -m src.evaluation.validation
+python -m src.models.baselines
+python -m src.models.linear_regression
+python -m src.models.xgboost_model
+python -m src.evaluation.cross_validation
+python -m src.models.rul_target_experiment
+python -m src.models.feature_experiment
+```
+
+The optimization and final-training workflow requires locally generated Optuna databases and fold reports. See the development methodology for details. Model binaries and databases are not distributed in this repository.
+
 ## Automated Testing
 
 Run all tests:
@@ -352,18 +382,19 @@ python -m pytest tests/ -v
 Generate the coverage report:
 
 ```bash
-python -m pytest tests/ --cov=src.preprocessing --cov-report=term-missing
+python -m pytest tests/ -q --cov=src --cov-report=term-missing
 ```
 
 ### Current Test Results
 
 | Metric | Result |
 |--------|--------|
-| Total tests | 29 |
-| Passed | 29 |
+| Total tests | 1035 |
+| Passed | 1035 |
 | Failed | 0 |
 | Skipped | 0 |
-| Statement coverage | 64% |
+| Statement coverage | 57% |
+| Warnings | 31 |
 
 ### Module Coverage
 
@@ -393,10 +424,11 @@ normalization, and preprocessing artifact restoration.
 
 ### Phase 2 - RUL Prediction Models
 
-- [ ] Baseline regression models
-- [ ] XGBoost RUL prediction
+- [x] Baseline regression models
+- [x] XGBoost RUL prediction
 - [ ] LSTM RUL prediction
-- [ ] Hyperparameter optimization
+- [x] XGBoost hyperparameter optimization
+- [ ] LSTM hyperparameter optimization
 - [ ] Model benchmarking
 
 ### Phase 3 - Engine Health Intelligence

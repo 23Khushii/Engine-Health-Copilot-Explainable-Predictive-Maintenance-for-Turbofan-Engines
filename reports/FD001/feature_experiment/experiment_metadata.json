@@ -1,0 +1,182 @@
+{
+    "subset": "FD001",
+    "random_state": 42,
+    "feature_configurations": {
+        "F0": {
+            "name": "F0",
+            "rolling_windows": [
+                10
+            ],
+            "ema_spans": [],
+            "slope_windows": [],
+            "min_max_windows": [],
+            "first_difference": true,
+            "second_difference": false,
+            "initial_deviation": false,
+            "include_engine_age": true
+        },
+        "F1": {
+            "name": "F1",
+            "rolling_windows": [
+                5,
+                10,
+                20,
+                30
+            ],
+            "ema_spans": [],
+            "slope_windows": [],
+            "min_max_windows": [],
+            "first_difference": true,
+            "second_difference": false,
+            "initial_deviation": false,
+            "include_engine_age": true
+        },
+        "F2": {
+            "name": "F2",
+            "rolling_windows": [
+                10
+            ],
+            "ema_spans": [
+                5,
+                10,
+                20
+            ],
+            "slope_windows": [],
+            "min_max_windows": [],
+            "first_difference": true,
+            "second_difference": false,
+            "initial_deviation": false,
+            "include_engine_age": true
+        },
+        "F3": {
+            "name": "F3",
+            "rolling_windows": [
+                10
+            ],
+            "ema_spans": [],
+            "slope_windows": [],
+            "min_max_windows": [],
+            "first_difference": true,
+            "second_difference": true,
+            "initial_deviation": false,
+            "include_engine_age": true
+        },
+        "F4": {
+            "name": "F4",
+            "rolling_windows": [
+                10
+            ],
+            "ema_spans": [],
+            "slope_windows": [
+                5,
+                10,
+                20
+            ],
+            "min_max_windows": [],
+            "first_difference": true,
+            "second_difference": false,
+            "initial_deviation": false,
+            "include_engine_age": true
+        },
+        "F5": {
+            "name": "F5",
+            "rolling_windows": [
+                10
+            ],
+            "ema_spans": [],
+            "slope_windows": [],
+            "min_max_windows": [],
+            "first_difference": true,
+            "second_difference": false,
+            "initial_deviation": true,
+            "include_engine_age": true
+        },
+        "F6": {
+            "name": "F6",
+            "rolling_windows": [
+                10
+            ],
+            "ema_spans": [],
+            "slope_windows": [],
+            "min_max_windows": [
+                10,
+                20
+            ],
+            "first_difference": true,
+            "second_difference": false,
+            "initial_deviation": false,
+            "include_engine_age": true
+        },
+        "F7": {
+            "name": "F7",
+            "rolling_windows": [
+                5,
+                10,
+                20,
+                30
+            ],
+            "ema_spans": [
+                5,
+                10,
+                20
+            ],
+            "slope_windows": [
+                5,
+                10,
+                20
+            ],
+            "min_max_windows": [
+                10,
+                20
+            ],
+            "first_difference": true,
+            "second_difference": true,
+            "initial_deviation": true,
+            "include_engine_age": true
+        },
+        "F8": {
+            "name": "F8",
+            "rolling_windows": [
+                5,
+                10,
+                20,
+                30
+            ],
+            "ema_spans": [
+                5,
+                10,
+                20
+            ],
+            "slope_windows": [
+                5,
+                10,
+                20
+            ],
+            "min_max_windows": [
+                10,
+                20
+            ],
+            "first_difference": true,
+            "second_difference": true,
+            "initial_deviation": true,
+            "include_engine_age": false
+        }
+    },
+    "rul_caps": [
+        100,
+        125,
+        175
+    ],
+    "number_of_folds": 5,
+    "experiment_fold_runs": 135,
+    "total_model_fits": 270,
+    "total_predictions": 10800,
+    "evaluation_target": "Uncapped RUL",
+    "selection_metric": "RMSE",
+    "best_rmse_candidate": "F5_Cap_175",
+    "best_rmse": 32.78728476419062,
+    "best_nasa_candidate": "F5_Cap_175",
+    "best_critical_candidate": "F7_Cap_125",
+    "reference_verification_passed": true,
+    "total_runtime_seconds": 3087.2066618999816
+}

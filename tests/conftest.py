@@ -1,10 +1,10 @@
-
+import matplotlib
 import pandas as pd
 import pytest
 
 from src.preprocessing.data_loader import SENSOR_COLUMNS
 
-
+matplotlib.use("Agg", force=True)
 @pytest.fixture
 def sample_data():
     """Create synthetic C-MAPSS engine data."""

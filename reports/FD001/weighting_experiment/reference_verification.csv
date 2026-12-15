@@ -1,0 +1,4 @@
+Reference_Trial,Status,Number_of_Predictions,Maximum_Prediction_Difference,Candidate
+0,PASSED,400,1.4210854715202004e-14,B0
+29,PASSED,400,1.4210854715202004e-14,B1
+31,PASSED,400,1.4210854715202004e-14,B2

@@ -1,0 +1,85 @@
+
+experiment:
+  name: fd001_final_xgboost
+  subset: FD001
+  random_state: 42
+  model_version: "1.0.0"
+
+selection:
+  source_study: fd001_xgboost_refinement_v1
+  source_trial: 31
+  candidate: B2_W0
+  selection_strategy: balanced_accuracy
+  data_fingerprint: "5a5ea7208eaef44174dc7ce7a97abcf0f0f5099321b8ddd2bdf97675494efb89"
+
+preprocessing:
+  feature_config: F5
+  expected_number_of_features: 76
+  rul_cap: 175
+
+sample_weighting:
+  configuration: W0
+  enabled: false
+
+model:
+  objective: reg:squarederror
+  n_estimators: 3000
+  learning_rate: 0.018268200599032825
+  max_depth: 8
+  min_child_weight: 21.467481285244407
+  subsample: 0.6612067381349158
+  colsample_bytree: 0.8960742575798188
+  reg_alpha: 0.005485167778142131
+  reg_lambda: 52.79909784042347
+  gamma: 2.7860621914914994
+  max_bin: 128
+  tree_method: hist
+  device: cpu
+  eval_metric: rmse
+  early_stopping_rounds: 100
+  random_state: 42
+  n_jobs: 8
+  verbosity: 0
+
+training:
+  tree_selection:
+    method: engine_group_cross_validation
+    number_of_folds: 5
+    aggregation: median
+    use_development_engines_only: true
+
+  final_fit:
+    use_all_training_engines: true
+    early_stopping: false
+    refit_preprocessing: true
+
+prediction:
+  minimum_rul: 0
+  maximum_rul: 175
+  clip_predictions: true
+
+evaluation:
+  primary_metric: RMSE
+  critical_rul_threshold: 25
+  near_failure_rul_threshold: 50
+  official_test_evaluation: false
+
+reference_metrics:
+  evaluation_protocol: development_cross_validation
+  number_of_engines: 80
+  number_of_predictions: 400
+  rmse: 32.356521
+  mae: 20.766055
+  mean_nasa_score: 1831.912314
+  critical_rmse: 5.480485
+  critical_mae: 3.9624
+  fold_rmse_std: 3.812644
+
+artifacts:
+  model_directory: models/FD001/final_xgboost
+  report_directory: reports/FD001/final_xgboost
+  model_filename: xgboost_model.json
+  metadata_filename: model_metadata.json
+  preprocessing_directory: preprocessing
+  save_training_metadata: true
+  verify_reload_predictions: true

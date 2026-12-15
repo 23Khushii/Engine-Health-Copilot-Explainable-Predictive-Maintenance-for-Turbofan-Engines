@@ -1,0 +1,31 @@
+{
+    "trial_number": 13,
+    "state": "PRUNED",
+    "parameters": {
+        "feature_config": "F5",
+        "rul_cap": 100,
+        "model_parameters": {
+            "objective": "reg:squarederror",
+            "n_estimators": 3000,
+            "learning_rate": 0.006992336582274157,
+            "max_depth": 3,
+            "min_child_weight": 29.7542322615252,
+            "subsample": 0.7135339400870759,
+            "colsample_bytree": 0.9001972514745035,
+            "reg_alpha": 0.005354252942105446,
+            "reg_lambda": 66.69780505949574,
+            "gamma": 1.708331628240349,
+            "tree_method": "hist",
+            "device": "cpu",
+            "eval_metric": "rmse",
+            "early_stopping_rounds": 100,
+            "random_state": 42,
+            "n_jobs": 8,
+            "verbosity": 0,
+            "max_bin": 512
+        }
+    },
+    "completed_folds": 3,
+    "prediction_count": 240,
+    "metrics": null
+}

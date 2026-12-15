@@ -1,0 +1,303 @@
+
+experiment:
+  name: xgboost_rul_optimization
+  subset: FD001
+  random_state: 42
+  n_folds: 5
+
+study:
+  name: fd001_xgboost_optimization_v1
+  direction: minimize
+  storage_path: reports/FD001/optuna/optimization.db
+  load_if_exists: true
+  n_jobs: 1
+
+sampler:
+  name: TPE
+  seed: 42
+  n_startup_trials: 10
+  multivariate: true
+
+pruner:
+  name: MedianPruner
+  n_startup_trials: 10
+  n_warmup_steps: 2
+  interval_steps: 1
+
+trial_budget:
+  pilot: 5
+  initial: 30
+  extended: 70
+  refinement: 50
+
+features:
+  candidates:
+    - F5
+    - F7
+
+  reference: F5
+
+target:
+  candidates:
+    - 100
+    - 125
+    - 150
+    - 175
+    - 200
+    - uncapped
+
+  reference: 175
+
+training:
+  objective: reg:squarederror
+  eval_metric: rmse
+  tree_method: hist
+  device: cpu
+  n_estimators: 3000
+  early_stopping_rounds: 100
+  n_jobs: 8
+  verbosity: 0
+
+search_space:
+
+  learning_rate:
+    type: float
+    low: 0.005
+    high: 0.15
+    log: true
+
+  max_depth:
+    type: int
+    low: 3
+    high: 10
+
+  min_child_weight:
+    type: float
+    low: 1.0
+    high: 30.0
+    log: true
+
+  subsample:
+    type: float
+    low: 0.6
+    high: 1.0
+
+  colsample_bytree:
+    type: float
+    low: 0.4
+    high: 1.0
+
+  reg_alpha:
+    type: float
+    low: 0.00001
+    high: 10.0
+    log: true
+
+  reg_lambda:
+    type: float
+    low: 0.01
+    high: 100.0
+    log: true
+
+  gamma:
+    type: float
+    low: 0.0
+    high: 5.0
+
+  max_bin:
+    type: categorical
+    choices:
+      - 128
+      - 256
+      - 512
+
+evaluation:
+  primary_metric: RMSE
+
+  secondary_metrics:
+    - MAE
+    - NASA_Score
+    - Mean_NASA_Score
+    - R2
+    - Prediction_Bias
+    - Late_Prediction_Rate
+    - Critical_RMSE
+    - Critical_Late_Rate
+    - Fold_RMSE_Std
+
+  critical_rul_threshold: 25
+
+  secondary_rul_threshold: 50
+
+reference:
+  feature_config: F5
+  rul_cap: 175
+
+  rmse: 32.7873
+  mae: 21.1163
+  mean_nasa_score: 1578.0622
+  critical_rmse: 5.4439
+
+performance_targets:
+  rmse: 30.0
+  mae: 20.0
+  critical_rmse: 5.0
+
+artifacts:
+  report_directory: reports/FD001/optuna
+  cache_preprocessing: true
+  save_trial_predictions: true
+  save_trial_metrics: true
+  save_best_parameters: true
+
+
+experiment:
+  name: xgboost_rul_refinement
+  subset: FD001
+  random_state: 42
+  n_folds: 5
+
+study:
+  name: fd001_xgboost_refinement_v1
+  direction: minimize
+  storage_path: reports/FD001/optuna_refinement/optimization.db
+  load_if_exists: true
+  n_jobs: 1
+
+sampler:
+  name: TPE
+  seed: 42
+  n_startup_trials: 5
+  multivariate: true
+
+pruner:
+  name: MedianPruner
+  n_startup_trials: 5
+  n_warmup_steps: 2
+  interval_steps: 1
+
+trial_budget:
+  pilot: 1
+  initial: 20
+  extended: 20
+  refinement: 10
+
+features:
+  candidates:
+    - F5
+
+  reference: F5
+
+target:
+  candidates:
+    - 160
+    - 165
+    - 170
+    - 175
+    - 180
+    - 185
+    - 190
+
+  reference: 175
+
+training:
+  objective: reg:squarederror
+  eval_metric: rmse
+  tree_method: hist
+  device: cpu
+  n_estimators: 3000
+  early_stopping_rounds: 100
+  n_jobs: 8
+  verbosity: 0
+
+search_space:
+
+  learning_rate:
+    type: float
+    low: 0.005
+    high: 0.10
+    log: true
+
+  max_depth:
+    type: int
+    low: 5
+    high: 9
+
+  min_child_weight:
+    type: float
+    low: 3.0
+    high: 30.0
+    log: true
+
+  subsample:
+    type: float
+    low: 0.60
+    high: 0.85
+
+  colsample_bytree:
+    type: float
+    low: 0.50
+    high: 1.0
+
+  reg_alpha:
+    type: float
+    low: 0.0001
+    high: 0.5
+    log: true
+
+  reg_lambda:
+    type: float
+    low: 1.0
+    high: 100.0
+    log: true
+
+  gamma:
+    type: float
+    low: 0.0
+    high: 5.0
+
+  max_bin:
+    type: categorical
+    choices:
+      - 128
+      - 256
+      - 512
+
+evaluation:
+  primary_metric: RMSE
+
+  secondary_metrics:
+    - MAE
+    - NASA_Score
+    - Mean_NASA_Score
+    - R2
+    - Prediction_Bias
+    - Late_Prediction_Rate
+    - Critical_RMSE
+    - Critical_Late_Rate
+    - Fold_RMSE_Std
+
+  critical_rul_threshold: 25
+
+  secondary_rul_threshold: 50
+
+reference:
+  feature_config: F5
+  rul_cap: 175
+
+  rmse: 32.7873
+  mae: 21.1163
+  mean_nasa_score: 1578.0622
+  critical_rmse: 5.4439
+
+performance_targets:
+  rmse: 30.0
+  mae: 20.0
+  critical_rmse: 5.0
+
+artifacts:
+  report_directory: reports/FD001/optuna_refinement
+  cache_preprocessing: true
+  save_trial_predictions: true
+  save_trial_metrics: true
+  save_best_parameters: true

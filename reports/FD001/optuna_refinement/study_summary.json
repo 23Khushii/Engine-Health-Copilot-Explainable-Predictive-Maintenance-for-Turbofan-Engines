@@ -1,0 +1,11 @@
+{
+    "study_name": "fd001_xgboost_refinement_v1",
+    "total_trials": 32,
+    "completed_trials": 32,
+    "pruned_trials": 0,
+    "failed_trials": 0,
+    "running_trials": 0,
+    "waiting_trials": 0,
+    "best_trial_number": 29,
+    "best_objective_value": 32.22725479356984
+}

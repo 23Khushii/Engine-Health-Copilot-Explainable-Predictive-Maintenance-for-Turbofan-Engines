@@ -1,0 +1,130 @@
+{
+    "dataset": "FD001",
+    "feature_config": "F5",
+    "rul_cap": 175,
+    "candidates": {
+        "B0": {
+            "source": "Original F5 Cap175",
+            "reference_trial": 0,
+            "model_parameters": {
+                "objective": "reg:squarederror",
+                "n_estimators": 2000,
+                "learning_rate": 0.03,
+                "max_depth": 6,
+                "min_child_weight": 5,
+                "subsample": 0.8,
+                "colsample_bytree": 0.8,
+                "reg_alpha": 0.1,
+                "reg_lambda": 1.0,
+                "gamma": 0.0,
+                "tree_method": "hist",
+                "device": "cpu",
+                "eval_metric": "rmse",
+                "early_stopping_rounds": 100,
+                "random_state": 42,
+                "n_jobs": 8,
+                "verbosity": 0,
+                "max_bin": 256
+            }
+        },
+        "B1": {
+            "source": "Refinement Trial 29",
+            "reference_trial": 29,
+            "model_parameters": {
+                "objective": "reg:squarederror",
+                "n_estimators": 3000,
+                "learning_rate": 0.020771065770123418,
+                "max_depth": 7,
+                "min_child_weight": 25.239195077289374,
+                "subsample": 0.6697271886416045,
+                "colsample_bytree": 0.9791781204246427,
+                "reg_alpha": 0.010306488730775196,
+                "reg_lambda": 88.39159029867092,
+                "gamma": 3.4358633057038155,
+                "tree_method": "hist",
+                "device": "cpu",
+                "eval_metric": "rmse",
+                "early_stopping_rounds": 100,
+                "random_state": 42,
+                "n_jobs": 8,
+                "verbosity": 0,
+                "max_bin": 128
+            }
+        },
+        "B2": {
+            "source": "Refinement Trial 31",
+            "reference_trial": 31,
+            "model_parameters": {
+                "objective": "reg:squarederror",
+                "n_estimators": 3000,
+                "learning_rate": 0.018268200599032825,
+                "max_depth": 8,
+                "min_child_weight": 21.467481285244407,
+                "subsample": 0.6612067381349158,
+                "colsample_bytree": 0.8960742575798188,
+                "reg_alpha": 0.005485167778142131,
+                "reg_lambda": 52.79909784042347,
+                "gamma": 2.7860621914914994,
+                "tree_method": "hist",
+                "device": "cpu",
+                "eval_metric": "rmse",
+                "early_stopping_rounds": 100,
+                "random_state": 42,
+                "n_jobs": 8,
+                "verbosity": 0,
+                "max_bin": 128
+            }
+        }
+    },
+    "weighting_configurations": {
+        "W0": {
+            "name": "W0",
+            "critical_weight": 1.0,
+            "near_failure_weight": 1.0,
+            "degradation_weight": 1.0,
+            "healthy_weight": 1.0,
+            "normalize": true
+        },
+        "W1": {
+            "name": "W1",
+            "critical_weight": 2.0,
+            "near_failure_weight": 1.5,
+            "degradation_weight": 1.0,
+            "healthy_weight": 1.0,
+            "normalize": true
+        },
+        "W2": {
+            "name": "W2",
+            "critical_weight": 3.0,
+            "near_failure_weight": 2.0,
+            "degradation_weight": 1.5,
+            "healthy_weight": 1.0,
+            "normalize": true
+        },
+        "W3": {
+            "name": "W3",
+            "critical_weight": 4.0,
+            "near_failure_weight": 3.0,
+            "degradation_weight": 2.0,
+            "healthy_weight": 1.0,
+            "normalize": true
+        },
+        "W4": {
+            "name": "W4",
+            "critical_weight": 6.0,
+            "near_failure_weight": 4.0,
+            "degradation_weight": 2.0,
+            "healthy_weight": 1.0,
+            "normalize": true
+        }
+    },
+    "data_fingerprint": "5a5ea7208eaef44174dc7ce7a97abcf0f0f5099321b8ddd2bdf97675494efb89",
+    "number_of_folds": 5,
+    "number_of_experiments": 15,
+    "number_of_fold_runs": 75,
+    "number_of_predictions": 6000,
+    "early_stopping_weighted": false,
+    "evaluation_weighted": false,
+    "runtime_seconds": 1253.0127343000495,
+    "status": "COMPLETE"
+}
