@@ -69,3 +69,6 @@ coverage.xml
 *.ckpt
 
 /reports/FD001/lstm_smoke/
+
+/reports/FD001/lstm_recovery_smoke/
+/configs/lstm_smoke.yaml
