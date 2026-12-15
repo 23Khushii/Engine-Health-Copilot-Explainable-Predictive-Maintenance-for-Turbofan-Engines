@@ -3,7 +3,7 @@
 ### Explainable AI-Driven Predictive Maintenance for Turbofan Engines
 
 ![Python](https://img.shields.io/badge/Python-3.10-blue)
-![Tests](https://img.shields.io/badge/tests-1071%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/tests-1085%20passed-brightgreen)
 ![Dataset](https://img.shields.io/badge/Dataset-NASA%20C--MAPSS-orange)
 ![Status](https://img.shields.io/badge/Status-In%20Development-blue)
 
@@ -58,7 +58,7 @@ flowchart TD
 ```
 
 The architecture represents the planned end-to-end system.
-The preprocessing foundation, XGBoost, LSTM and hybrid RUL inference are implemented. Anomaly detection, explainability, uncertainty, RAG and application components remain planned.
+The preprocessing foundation, XGBoost, LSTM and hybrid RUL inference and Isolation Forest anomaly detection are implemented. Explainability, uncertainty, RAG and application components remain planned.
 
 ## Dataset
 
@@ -165,7 +165,7 @@ The initial configuration is retained for baseline reproduction. The selected XG
 
 ## Machine Learning Approach
 
-Baselines, XGBoost, Optuna, LSTM and static hybrid fusion are implemented; downstream health intelligence and RAG remain planned.
+Baselines, XGBoost, Optuna, LSTM, static hybrid fusion and Isolation Forest are implemented; remaining health intelligence and RAG remain planned.
 
 | Component | Approach |
 |-----------|----------|
@@ -232,6 +232,12 @@ print(engine.predict_latest(history))
 ```
 
 Requires trusted local final model artifacts under `models/FD001/final_xgboost/` and `models/FD001/final_lstm/`, and `configs/hybrid_final.yaml`. Artifacts are not included in Git; a fresh clone alone cannot run inference. Use complete observed histories starting at cycle 1 with the original raw schema. `predict` returns historical predictions; `predict_latest` returns one row per engine; `predict_engine(history, engine_id)` returns the latest prediction for a selected engine. `Model_Disagreement` is an absolute difference, not calibrated uncertainty.
+
+## Anomaly detection
+
+Isolation Forest A3 uses 60 causal features from 15 sensors, 200 trees, the first 20 cycles as a reference proxy, a 99th-percentile threshold and five consecutive anomalous cycles for persistent alerts. Development evaluation on 80 engines: 0 early-life engines alerted, 80 late-life engines alerted, median first-alert RUL 45.5 cycles. These are degradation-stage proxies, not verified fault detection accuracy. Official anomaly test evaluation remains pending.
+
+See [development report](docs/anomaly_detection_development.md) and [model card](docs/anomaly_detection_model_card.md).
 
 ## Technology Stack
 
@@ -415,8 +421,8 @@ python -m pytest tests/ -q --cov=src --cov-report=term-missing
 
 | Metric | Result |
 |--------|--------|
-| Total tests | 1071 |
-| Passed | 1071 |
+| Total tests | 1085 |
+| Passed | 1085 |
 | Failed | 0 |
 | Skipped | 0 |
 | Statement coverage | 57% (earlier 1035-test run; not remeasured) |
@@ -460,7 +466,7 @@ normalization, and preprocessing artifact restoration.
 
 ### Phase 3 - Engine Health Intelligence
 
-- [ ] Isolation Forest anomaly detection
+- [x] Isolation Forest anomaly detection
 - [ ] SHAP-based explainability
 - [ ] Prediction uncertainty estimation
 - [ ] Engine health scoring

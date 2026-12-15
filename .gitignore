@@ -3,11 +3,9 @@
 
 # Environment variables and secrets
 .env
-
 # Dataset files
 data/raw/*
 data/processed/*
-
 # Trained model artifacts
 models/*
 *.pkl
@@ -15,64 +13,52 @@ models/*
 *.pt
 *.pth
 *.onnx
-
 # Generated reports
 reports/figures/*
-
 # IDE settings
 .vscode/
-
 # Jupyter checkpoints
 .ipynb_checkpoints/
-
 # Python cache
 __pycache__/
 *.pyc
-
 # Keep directory placeholders
 !.gitkeep
-
 # Testing artifacts
 .pytest_cache/
 .coverage
 .coverage.*
 htmlcov/
 coverage.xml
-
 # Temporary experiment archives
 /*_reports.zip
-
 # Optuna local database
 /reports/**/optimization.db
 /reports/**/optimization.db-*
-
 # Preprocessing experiment cache
 /cache/
-
-
 # Temporary development archives
 /xgboost_testing_sources.zip
 /xgboost_experimental_tests.zip
 /xgboost_documentation.zip
-
 # Local backup files
 *.bak
-
 # Optimization lock files
 /reports/**/*.lock
 # LSTM implementation archives
 /lstm_*_batch.zip
-
 # Training checkpoints
 *.ckpt
-
 /reports/FD001/lstm_smoke/
-
 /reports/FD001/lstm_recovery_smoke/
 /configs/lstm_smoke.yaml
-
 /final_xgboost_artifacts.zip
-
 /hybrid_inference_batch.zip
 /phase2_documentation_batch.zip
 /reports/**/optimization.db.backup
+/anomaly_experiment_batch.zip
+/anomaly_final_batch.zip
+/anomaly_experiment_results.zip
+/anomaly_source.zip
+/anomaly_documentation_batch.zip
+/anomaly_complete_reports.zip

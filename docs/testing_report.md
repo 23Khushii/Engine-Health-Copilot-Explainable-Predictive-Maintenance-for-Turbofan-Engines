@@ -53,3 +53,7 @@ Official test predictions reproduced locally for 100 engines with absolute toler
 | Hybrid | 7.629395e-06 |
 
 Run `python -m scripts.verify_local_predictions` and `python -m pytest tests/ -q`. Artifact-dependent tests require the local dataset and trained artifacts. Passing this benchmark does not establish general cross-version compatibility or absence of defects.
+
+## Phase 3.1 regression — 15 December 2026
+
+1085 passed, zero failures, 33 warnings, 53.02 seconds. Eleven anomaly experiment tests and three inference tests added. Artifact round-trip passed. Existing warnings: 31 Optuna experimental and two LSTM scaler cross-version warnings. Coverage not remeasured. Report audit verified saved scores and persistence flags, not independent model refitting.

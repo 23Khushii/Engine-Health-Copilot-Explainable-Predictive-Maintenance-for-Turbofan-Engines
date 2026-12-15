@@ -1,0 +1,5 @@
+Persistence,Engines,Early_Alert_Rate,Late_Alert_Rate,Early_Engine_Alert_Rate,Late_Engine_Detection_Rate,Ever_Detection_Rate,Median_First_Alert_RUL,Mean_First_Alert_RUL
+1,80,0.011875,1.0,0.15,1.0,1.0,61.0,87.1125
+3,80,0.00125,0.9995192307692309,0.0125,1.0,1.0,48.0,54.7875
+5,80,0.0,0.9985576923076923,0.0,1.0,1.0,45.5,48.1875
+10,80,0.0,0.983173076923077,0.0,1.0,1.0,39.0,41.2875

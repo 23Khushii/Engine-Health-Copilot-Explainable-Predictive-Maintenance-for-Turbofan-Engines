@@ -1,0 +1,5 @@
+modes: [A0, A1, A2, A3]
+reference_cycles: [20, 30, 50]
+n_estimators: [100, 200, 300]
+percentiles: [95, 97.5, 99]
+seed: 42
