@@ -62,3 +62,8 @@ coverage.xml
 # Optimization lock files
 /reports/**/*.lock
 '@ | Add-Content .gitignore
+# LSTM implementation archives
+/lstm_*_batch.zip
+
+# Training checkpoints
+*.ckpt

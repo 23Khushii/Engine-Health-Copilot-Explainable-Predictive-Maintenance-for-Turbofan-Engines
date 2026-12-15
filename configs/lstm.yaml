@@ -1,0 +1,10 @@
+experiment:
+  subset: FD001
+  random_state: 42
+  n_folds: 5
+preprocessing:
+  sequence_length: 30
+  candidate_sequence_lengths: [20, 30, 50, 75]
+  rul_cap: 175
+  padding: right
+  include_engine_age: false
