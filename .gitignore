@@ -62,3 +62,11 @@ coverage.xml
 /anomaly_source.zip
 /anomaly_documentation_batch.zip
 /anomaly_complete_reports.zip
+
+/shap_implementation_batch.zip
+
+/shap_documentation_batch.zip
+
+/shap_complete_reports.zip
+
+/shap_source.zip

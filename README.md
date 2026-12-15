@@ -3,7 +3,7 @@
 ### Explainable AI-Driven Predictive Maintenance for Turbofan Engines
 
 ![Python](https://img.shields.io/badge/Python-3.10-blue)
-![Tests](https://img.shields.io/badge/tests-1085%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/tests-1088%20passed-brightgreen)
 ![Dataset](https://img.shields.io/badge/Dataset-NASA%20C--MAPSS-orange)
 ![Status](https://img.shields.io/badge/Status-In%20Development-blue)
 
@@ -58,7 +58,7 @@ flowchart TD
 ```
 
 The architecture represents the planned end-to-end system.
-The preprocessing foundation, XGBoost, LSTM and hybrid RUL inference and Isolation Forest anomaly detection are implemented. Explainability, uncertainty, RAG and application components remain planned.
+The preprocessing foundation, XGBoost, LSTM and hybrid RUL inference and Isolation Forest anomaly detection are implemented, along with TreeSHAP explainability. Uncertainty, RAG and application components remain planned.
 
 ## Dataset
 
@@ -239,6 +239,14 @@ Isolation Forest A3 uses 60 causal features from 15 sensors, 200 trees, the firs
 
 See [development report](docs/anomaly_detection_development.md) and [model card](docs/anomaly_detection_model_card.md).
 
+## Explainability
+
+TreeSHAP explains the raw XGBoost RUL prediction using 76 engineered features. Signed contributions are aggregated into 15 sensor groups plus engine age. The hybrid decomposition uses 55% XGBoost baseline, feature contributions and clipping adjustment, plus 45% LSTM output (not LSTM feature attribution).
+
+Across 500 retrospective training-stage observations, engine age and sensor 4 rolling mean were the leading individual features (mean absolute SHAP 12.731 and 11.243 cycles). Maximum raw reconstruction error across these stages was 0.0005922 cycles; maximum hybrid reconciliation error across 100 final-cycle observations was 0.00004284 cycles. These are descriptive training explanations, not independent validation or causal diagnoses.
+
+See [development report](docs/explainability_development.md), [model card](docs/explainability_model_card.md) and [saved reports](reports/FD001/explainability/).
+
 ## Technology Stack
 
 ### Currently Implemented
@@ -256,9 +264,9 @@ See [development report](docs/anomaly_detection_development.md) and [model card]
 - XGBoost
 - Optuna
 - PyTorch
+- SHAP
 
 ### Planned Technologies
-- SHAP
 - Ollama
 - LangChain
 - FastAPI
@@ -421,8 +429,8 @@ python -m pytest tests/ -q --cov=src --cov-report=term-missing
 
 | Metric | Result |
 |--------|--------|
-| Total tests | 1085 |
-| Passed | 1085 |
+| Total tests | 1088 |
+| Passed | 1088 |
 | Failed | 0 |
 | Skipped | 0 |
 | Statement coverage | 57% (earlier 1035-test run; not remeasured) |
@@ -467,7 +475,7 @@ normalization, and preprocessing artifact restoration.
 ### Phase 3 - Engine Health Intelligence
 
 - [x] Isolation Forest anomaly detection
-- [ ] SHAP-based explainability
+- [x] SHAP-based explainability
 - [ ] Prediction uncertainty estimation
 - [ ] Engine health scoring
 - [ ] Maintenance risk assessment

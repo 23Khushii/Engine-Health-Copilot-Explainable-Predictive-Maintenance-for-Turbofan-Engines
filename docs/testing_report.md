@@ -57,3 +57,9 @@ Run `python -m scripts.verify_local_predictions` and `python -m pytest tests/ -q
 ## Phase 3.1 regression — 15 December 2026
 
 1085 passed, zero failures, 33 warnings, 53.02 seconds. Eleven anomaly experiment tests and three inference tests added. Artifact round-trip passed. Existing warnings: 31 Optuna experimental and two LSTM scaler cross-version warnings. Coverage not remeasured. Report audit verified saved scores and persistence flags, not independent model refitting.
+
+## Phase 3.2 regression — 16 December 2026
+
+Windows, Python 3.10.9, SHAP 0.48.0, NumPy 2.2.6, XGBoost 2.1.4. Local run: 1088 passed, zero failures, 33 warnings, 56.44 seconds. Dedicated SHAP tests: 3 passed in 12.89 seconds (sensor aggregation, clipping reconciliation, prefix invariance). No core dependency versions changed; pip check passed. Coverage not remeasured. Existing warnings: 31 Optuna experimental and two LSTM scaler version warnings.
+
+Saved report audit independently recomputed feature and sensor importance, clipping and reconstruction from CSV values; it did not rerun model inference. Maximum reconstruction errors (cycles): latest 0.0000778872, stages 0.0005922004, temporal 0.0003727479, hybrid 0.0000428380.
