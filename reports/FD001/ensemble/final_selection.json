@@ -1,0 +1,38 @@
+{
+  "dataset": "FD001",
+  "selection_basis": "Development engine-level cross-validation",
+  "xgboost": {
+    "refinement_trial": 31,
+    "feature_configuration": "F5",
+    "rul_cap": 175,
+    "weighting": "W0"
+  },
+  "lstm": {
+    "experiment": "S75",
+    "sequence_length": 75,
+    "feature_mode": "F0",
+    "hidden_size": 64,
+    "num_layers": 2,
+    "dropout": 0.2,
+    "batch_size": 128,
+    "lr": 0.001,
+    "rul_cap": 175,
+    "target_scale": 175.0
+  },
+  "ensemble": {
+    "type": "static",
+    "xgboost_weight": 0.55,
+    "lstm_weight": 0.45
+  },
+  "development_metrics": {
+    "RMSE": 31.521083,
+    "MAE": 20.017462,
+    "R2": 0.736507,
+    "Mean_NASA_Score": 1536.395949,
+    "Critical_RMSE": 3.950319,
+    "Critical_MAE": 3.134719,
+    "Critical_Late_Rate": 73.134328,
+    "Near_Failure_RMSE": 8.595502
+  },
+  "official_test_evaluated": false
+}

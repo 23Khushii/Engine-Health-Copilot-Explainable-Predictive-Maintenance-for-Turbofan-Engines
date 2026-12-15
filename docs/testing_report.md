@@ -29,8 +29,27 @@ The warnings concern Optuna's experimental multivariate sampler. An intermittent
 | Weighting experiment | 23% |
 | Baselines / linear regression / validation | 0% |
 
-Tests cover synthetic training, schema rejection, engine separation, causal prefix invariance, scaler immutability, artifact integrity, prediction bounds and numerical metrics. Full training reproduction was verified separately in a local execution. Automated coverage is incomplete, particularly for orchestration and baseline modules; passing tests do not establish absence of defects. No official test model evaluation has been performed.
+Tests cover synthetic training, schema rejection, engine separation, causal prefix invariance, scaler immutability, artifact integrity, prediction bounds and numerical metrics. Full training reproduction was verified separately in a local execution. Automated coverage is incomplete, particularly for orchestration and baseline modules; passing tests do not establish absence of defects. At the time of this earlier run, official test evaluation was pending.
 
 ```bash
 python -m pytest tests/ -q --cov=src --cov-report=term-missing
 ```
+
+## Phase 2 final regression — 15 December 2026
+
+Windows, Python 3.10.9, PyTorch 2.14.1+cpu, scikit-learn 1.7.2, XGBoost 2.1.4.
+
+- 1071 passed, 0 failed, 33 warnings, 57.72 seconds.
+- Dedicated inference suite: 11 passed in 8 seconds.
+- 31 Optuna experimental warnings; 2 scaler version warnings (1.6.1 to 1.7.2).
+- Coverage above is historical; no new coverage measurement was supplied.
+
+Official test predictions reproduced locally for 100 engines with absolute tolerance 0.001 cycles and zero relative tolerance.
+
+| Model | Maximum absolute difference (cycles) |
+|---|---:|
+| XGBoost | 1.421085e-14 |
+| LSTM | 2.010254e-05 |
+| Hybrid | 7.629395e-06 |
+
+Run `python -m scripts.verify_local_predictions` and `python -m pytest tests/ -q`. Artifact-dependent tests require the local dataset and trained artifacts. Passing this benchmark does not establish general cross-version compatibility or absence of defects.

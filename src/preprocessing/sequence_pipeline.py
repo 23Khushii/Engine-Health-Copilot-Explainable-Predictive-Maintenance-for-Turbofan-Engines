@@ -42,23 +42,53 @@ class SequenceBatch:
 
 
 class SequencePipeline:
-    def __init__(self, sequence_length=30, rul_cap=175):
+    def __init__(self, sequence_length=30, rul_cap=175, feature_mode="F0"):
         if isinstance(sequence_length, bool) or not isinstance(sequence_length, Integral) or sequence_length < 1:
             raise ValueError("Invalid sequence length")
         if rul_cap is not None and (isinstance(rul_cap, bool) or not isinstance(rul_cap, Integral) or rul_cap < 1):
             raise ValueError("Invalid RUL cap")
         self.sequence_length = int(sequence_length)
         self.rul_cap = rul_cap
+        if feature_mode not in ("F0", "F1", "F2", "F3"):
+            raise ValueError("Invalid feature mode")
+        self.feature_mode = feature_mode
         self.sensors = None
         self.scaler = None
+
+    def _feature_frame(self, history):
+        mode = getattr(self, "feature_mode", "F0")
+        features = history[self.sensors].copy()
+
+        if mode in ("F2", "F3"):
+            initial = history.groupby(
+                "engine_id", sort=False
+            )[self.sensors].transform("first")
+
+            deviations = history[self.sensors] - initial
+
+            deviations.columns = [
+                f"{sensor}_initial_deviation"
+                for sensor in self.sensors
+            ]
+
+            features = pd.concat(
+                [features, deviations], axis=1
+            )
+
+        if mode in ("F1", "F3"):
+            features["engine_age"] = history["cycle"]
+
+        return features
 
     def fit(self, train):
         train = validate_history(train)
         sensors = [s for s in SENSORS if train[s].nunique() > 1]
         if not sensors:
             raise ValueError("No varying sensors")
-        scaler = StandardScaler().fit(train[sensors])
-        self.sensors, self.scaler = sensors, scaler
+        self.sensors = sensors
+        features = self._feature_frame(train)
+        self.feature_columns = features.columns.tolist()
+        self.scaler = StandardScaler().fit(features)
         return self
 
     def transform(self, history, points=None, *, complete_lifetimes=False):
@@ -81,11 +111,11 @@ class SequencePipeline:
             if keys.duplicated().any():
                 raise ValueError("Duplicate evaluation points")
             keys = keys.sort_values(KEYS).reset_index(drop=True)
-        values = self.scaler.transform(history[self.sensors]).astype(np.float32)
+        values = self.scaler.transform(self._feature_frame(history)).astype(np.float32)
         if not np.isfinite(values).all():
             raise ValueError("Nonfinite scaled features")
         lookup = {(int(e), int(c)): i for i, (e,c) in enumerate(history[KEYS].itertuples(index=False, name=None))}
-        x = np.zeros((len(keys), self.sequence_length, len(self.sensors)), dtype=np.float32)
+        x = np.zeros((len(keys), self.sequence_length, values.shape[1]), dtype=np.float32)
         lengths = np.empty(len(keys), dtype=np.int64)
         for j, (e,c) in enumerate(keys.itertuples(index=False, name=None)):
             if (e,c) not in lookup:

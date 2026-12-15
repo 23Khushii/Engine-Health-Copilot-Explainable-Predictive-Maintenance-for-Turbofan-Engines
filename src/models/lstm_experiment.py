@@ -16,7 +16,7 @@ from src.models.rul_target_experiment import load_cv_plan, create_inner_split
 from src.evaluation.metrics import evaluate_model
 from .lstm_training import train_model, predict
 
-DEFAULTS = dict(sequence_length=30,rul_cap=175,hidden_size=64,num_layers=2,dropout=.2,batch_size=128,lr=.001,epochs=100,patience=15,target_scale=175.)
+DEFAULTS = dict(sequence_length=30,rul_cap=175,hidden_size=64,num_layers=2,dropout=.2,batch_size=128,lr=.001,epochs=100,patience=15,target_scale=175.,feature_mode="F0")
 
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -29,12 +29,16 @@ def write_csv(path, frame):
 
 def load_config(path):
     cfg = yaml.safe_load(Path(path).read_text())
+    if isinstance(cfg, dict):
+        cfg.setdefault("feature_mode", "F0")
     if not isinstance(cfg,dict) or set(cfg)!=set(DEFAULTS): raise ValueError('Unexpected configuration keys')
     for k in ('sequence_length','rul_cap','hidden_size','num_layers','batch_size','epochs','patience'):
         if type(cfg[k]) is not int or cfg[k]<1: raise ValueError(k)
     for k in ('dropout','lr','target_scale'):
         if type(cfg[k]) not in (int,float) or not np.isfinite(cfg[k]): raise ValueError(k)
     if not 0<=cfg['dropout']<1 or min(cfg['lr'],cfg['target_scale'])<=0: raise ValueError('Invalid training parameters')
+    if cfg["feature_mode"] not in ("F0","F1","F2","F3"):
+        raise ValueError("Invalid feature mode")
     return cfg
 
 def verify_predictions(report, points, fid, cap):
@@ -65,7 +69,7 @@ def run(config, output, device=None, folds=5, only_fold=None):
     else:
         if any(root.iterdir()): raise ValueError('Nonempty output without manifest')
         write_json(manifest,signature)
-    kwargs={k:v for k,v in cfg.items() if k not in ('sequence_length','rul_cap','epochs')}
+    kwargs={k:v for k,v in cfg.items() if k not in ('sequence_length','rul_cap','epochs','feature_mode')}
     results=[]
     for fold in plan['folds'][:folds]:
         fid=fold['fold_id']; outer,evaluation=get_fold_data(raw,fold)
@@ -76,7 +80,7 @@ def run(config, output, device=None, folds=5, only_fold=None):
             print('Verified completed fold',fid,flush=True); results.append(report); continue
         if only_fold is not None and fid!=only_fold: continue
         fit,stop=create_inner_split(outer,random_state=42+fid)
-        pipe=SequencePipeline(cfg['sequence_length'],cfg['rul_cap']).fit(fit)
+        pipe=SequencePipeline(cfg['sequence_length'],cfg['rul_cap'],cfg['feature_mode']).fit(fit)
         def train_stage(name, train, stop=None, epochs=cfg['epochs']):
             ck=folder/f'{name}.ckpt'
             model,selected,history=train_model(train,stop,epochs=epochs,seed=42+fid,device=device,checkpoint=folder/f'{name}.pt',resume_path=ck,resume=ck.exists(),**kwargs)
@@ -85,7 +89,7 @@ def run(config, output, device=None, folds=5, only_fold=None):
             torch.save(dict(model_state={k:v.detach().cpu() for k,v in model.state_dict().items()},epoch=selected,input_size=train.inputs.shape[-1],hidden_size=cfg['hidden_size'],num_layers=cfg['num_layers'],dropout=cfg['dropout'],target_scale=cfg['target_scale']),folder/f'{name}.pt')
             return model,selected
         _,selected=train_stage('inner',pipe.transform(fit,complete_lifetimes=True),pipe.transform(stop,complete_lifetimes=True))
-        pipe=SequencePipeline(cfg['sequence_length'],cfg['rul_cap']).fit(outer); save_pipeline(pipe,folder/'preprocessing.joblib')
+        pipe=SequencePipeline(cfg['sequence_length'],cfg['rul_cap'],cfg['feature_mode']).fit(outer); save_pipeline(pipe,folder/'preprocessing.joblib')
         batch=pipe.transform(evaluation,points=points,complete_lifetimes=True)
         model,_=train_stage('outer',pipe.transform(outer,complete_lifetimes=True),epochs=selected)
         report=batch.keys.copy(); report['Actual_RUL']=batch.actual_rul; report['Predicted_RUL']=np.clip(predict(model,batch,device)*cfg['target_scale'],0,cfg['rul_cap']); report['Fold']=fid

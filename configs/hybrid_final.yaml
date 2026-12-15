@@ -1,0 +1,4 @@
+dataset: FD001
+rul_cap: 175
+xgboost_weight: 0.55
+lstm_weight: 0.45

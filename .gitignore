@@ -49,7 +49,6 @@ coverage.xml
 # Preprocessing experiment cache
 /cache/
 
-@'
 
 # Temporary development archives
 /xgboost_testing_sources.zip
@@ -61,7 +60,6 @@ coverage.xml
 
 # Optimization lock files
 /reports/**/*.lock
-'@ | Add-Content .gitignore
 # LSTM implementation archives
 /lstm_*_batch.zip
 
@@ -72,3 +70,9 @@ coverage.xml
 
 /reports/FD001/lstm_recovery_smoke/
 /configs/lstm_smoke.yaml
+
+/final_xgboost_artifacts.zip
+
+/hybrid_inference_batch.zip
+/phase2_documentation_batch.zip
+/reports/**/optimization.db.backup

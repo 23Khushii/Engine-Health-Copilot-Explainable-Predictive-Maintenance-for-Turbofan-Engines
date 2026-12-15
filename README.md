@@ -3,8 +3,7 @@
 ### Explainable AI-Driven Predictive Maintenance for Turbofan Engines
 
 ![Python](https://img.shields.io/badge/Python-3.10-blue)
-![Tests](https://img.shields.io/badge/tests-1035%20passed-brightgreen)
-![Coverage](https://img.shields.io/badge/coverage-57%25-yellow)
+![Tests](https://img.shields.io/badge/tests-1071%20passed-brightgreen)
 ![Dataset](https://img.shields.io/badge/Dataset-NASA%20C--MAPSS-orange)
 ![Status](https://img.shields.io/badge/Status-In%20Development-blue)
 
@@ -59,7 +58,7 @@ flowchart TD
 ```
 
 The architecture represents the planned end-to-end system.
-Currently, the preprocessing foundation and XGBoost RUL prediction pipeline are implemented. LSTM and downstream components remain planned.
+The preprocessing foundation, XGBoost, LSTM and hybrid RUL inference are implemented. Anomaly detection, explainability, uncertainty, RAG and application components remain planned.
 
 ## Dataset
 
@@ -166,7 +165,7 @@ The initial configuration is retained for baseline reproduction. The selected XG
 
 ## Machine Learning Approach
 
-The baseline, XGBoost and Optuna components are implemented; the remaining methods are planned.
+Baselines, XGBoost, Optuna, LSTM and static hybrid fusion are implemented; downstream health intelligence and RAG remain planned.
 
 | Component | Approach |
 |-----------|----------|
@@ -203,9 +202,36 @@ Five-fold engine-group cross-validation on 80 development engines, with 400 retr
 | F5, cap 175 | 32.7873 | 21.1163 | 5.4439 |
 | Selected refinement trial 31 | 32.3565 | 20.7661 | 5.4805 |
 
-The selected configuration reduces development RMSE by 22.8% relative to the initial configuration under the same protocol. It uses 76 features, a 175-cycle cap and 1,235 trees in the final refit on all 100 training engines. These are model-selection results, not independent test-set performance. Official test metrics are pending.
+The selected configuration reduces development RMSE by 22.8% relative to the initial configuration under the same protocol. It uses 76 features, a 175-cycle cap and 1,235 trees in the final refit on all 100 training engines. These are model-selection results, not independent test-set performance. Official test metrics are reported below.
 
 See [development methodology](docs/xgboost_development.md), [model card](docs/xgboost_model_card.md) and [testing report](docs/testing_report.md).
+
+## Official FD001 test results
+
+One final observed cycle per test engine (100 engines), with uncapped official labels. Both models were refitted on all 100 training engines; weights were frozen before evaluation.
+
+| Model | RMSE | MAE | R² | NASA score | Critical RMSE (RUL ≤ 25) |
+|---|---:|---:|---:|---:|---:|
+| XGBoost | 19.612500 | 13.722557 | 0.777256 | 1788.386830 | 5.924667 |
+| LSTM | 21.068561 | 14.759810 | 0.742954 | 3437.655615 | 4.697820 |
+| Hybrid | 18.572968 | 12.639610 | 0.800243 | 1420.194715 | 4.897013 |
+
+The hybrid has positive mean error of 7.506 cycles and a 65% late-prediction rate. Critical results use only 19 engines; near-failure results use 33. Development selection reused 400 correlated retrospective points from 80 engines; it is not an independent estimate. Only FD001 has been evaluated. Cross-version scikit-learn deserialization reproduced the benchmark but is unsupported in general. This is a simulated-data research prototype, not a certified aviation maintenance system.
+
+See [Phase 2 report](docs/phase2_final_report.md), [LSTM development](docs/lstm_development.md), [LSTM model card](docs/lstm_model_card.md) and [hybrid model card](docs/hybrid_model_card.md).
+
+## Hybrid inference
+
+```python
+from src.models.hybrid_inference import HybridInferenceEngine
+from src.preprocessing.data_loader import load_dataset
+
+engine = HybridInferenceEngine()
+history = load_dataset("FD001", "test")
+print(engine.predict_latest(history))
+```
+
+Requires trusted local final model artifacts under `models/FD001/final_xgboost/` and `models/FD001/final_lstm/`, and `configs/hybrid_final.yaml`. Artifacts are not included in Git; a fresh clone alone cannot run inference. Use complete observed histories starting at cycle 1 with the original raw schema. `predict` returns historical predictions; `predict_latest` returns one row per engine; `predict_engine(history, engine_id)` returns the latest prediction for a selected engine. `Model_Disagreement` is an absolute difference, not calibrated uncertainty.
 
 ## Technology Stack
 
@@ -223,10 +249,9 @@ See [development methodology](docs/xgboost_development.md), [model card](docs/xg
 - Git and GitHub
 - XGBoost
 - Optuna
+- PyTorch
 
 ### Planned Technologies
-
-- PyTorch
 - SHAP
 - Ollama
 - LangChain
@@ -310,6 +335,7 @@ source .venv/bin/activate
 ```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+python -m pip install -r requirements-lstm-cpu.txt
 ```
 
 ### 4. Download the dataset
@@ -389,14 +415,14 @@ python -m pytest tests/ -q --cov=src --cov-report=term-missing
 
 | Metric | Result |
 |--------|--------|
-| Total tests | 1035 |
-| Passed | 1035 |
+| Total tests | 1071 |
+| Passed | 1071 |
 | Failed | 0 |
 | Skipped | 0 |
-| Statement coverage | 57% |
-| Warnings | 31 |
+| Statement coverage | 57% (earlier 1035-test run; not remeasured) |
+| Warnings | 33 |
 
-### Module Coverage
+### Historical module coverage (earlier run)
 
 | Module | Coverage |
 |--------|----------|
@@ -426,10 +452,11 @@ normalization, and preprocessing artifact restoration.
 
 - [x] Baseline regression models
 - [x] XGBoost RUL prediction
-- [ ] LSTM RUL prediction
+- [x] LSTM RUL prediction
 - [x] XGBoost hyperparameter optimization
-- [ ] LSTM hyperparameter optimization
-- [ ] Model benchmarking
+- [x] LSTM architecture and configuration experiments
+- [x] Model benchmarking
+- [x] Hybrid fusion and CPU reproducibility
 
 ### Phase 3 - Engine Health Intelligence
 
