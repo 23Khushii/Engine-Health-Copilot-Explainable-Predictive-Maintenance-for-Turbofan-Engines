@@ -1,0 +1,36 @@
+{
+  "passed": 6,
+  "total": 6,
+  "scenarios": [
+    {
+      "name": "fleet engine selector",
+      "passed": true,
+      "seconds": 15.247603000025265
+    },
+    {
+      "name": "engine 81 history, charts and export",
+      "passed": true,
+      "seconds": 0.8882787000038661
+    },
+    {
+      "name": "engine 34 history, charts and export",
+      "passed": true,
+      "seconds": 0.5543639999814332
+    },
+    {
+      "name": "engine 1 history, charts and export",
+      "passed": true,
+      "seconds": 0.4753556000068784
+    },
+    {
+      "name": "engine 81 SHAP and hybrid reconciliation",
+      "passed": true,
+      "seconds": 4.488197900005616
+    },
+    {
+      "name": "invalid engine",
+      "passed": true,
+      "seconds": 0.004419000004418194
+    }
+  ]
+}

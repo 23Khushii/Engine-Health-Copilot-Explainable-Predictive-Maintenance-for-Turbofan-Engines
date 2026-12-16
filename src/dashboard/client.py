@@ -47,3 +47,18 @@ class ApiClient:
         if type(capacity) is not int or not 0 <= capacity <= 100:
             raise DashboardError('Review capacity must be an integer from 0 to 100.')
         return self._get('/api/v1/fleet', {'capacity': capacity})
+
+    @staticmethod
+    def _engine_path(engine_id):
+        if type(engine_id) is not int or not 1 <= engine_id <= 2147483647:
+            raise DashboardError('Engine ID must be a positive integer.')
+        return f'/api/v1/engines/{engine_id}'
+
+    def engine(self, engine_id):
+        return self._get(self._engine_path(engine_id))
+
+    def engine_history(self, engine_id):
+        return self._get(self._engine_path(engine_id) + '/history')
+
+    def explain(self, engine_id):
+        return self._get(self._engine_path(engine_id) + '/explain')

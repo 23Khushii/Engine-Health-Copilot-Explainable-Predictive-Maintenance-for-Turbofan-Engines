@@ -95,7 +95,7 @@ def render(client):
         for item in snapshot.limitations:
             st.text(item)
         st.caption('U2 intervals are empirical, not guaranteed prediction bounds. The health index is not physical health. No operational decisions should be made from this prototype.')
-    st.caption('Engine history, SHAP exploration and Copilot chat will be added in subsequent batches.')
+    st.caption('Select Engine analysis in the sidebar to inspect history and SHAP. Copilot chat will be added in the next batch.')
 
 
 def _column_config(st):
