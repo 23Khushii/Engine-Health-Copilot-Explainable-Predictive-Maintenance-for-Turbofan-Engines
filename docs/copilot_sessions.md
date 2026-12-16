@@ -1,0 +1,2 @@
+# Copilot sessions
+Session memory is in-process only, with ten recorded turns and explicit engine focus. Ambiguous references require clarification. Numeric narratives are deterministic. Technical answers display retrieved passages rather than trusting generated claims; relevance and entailment are not verified. Input pattern blocking is heuristic, not a security boundary. Use :reset or :quit in interactive CLI. Existing chunking and direct Copilot API remain unchanged.
