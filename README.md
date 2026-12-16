@@ -552,3 +552,7 @@ Run `python -m src.failure_risk.benchmark` for the frozen official comparison.
 
 ### Fleet maintenance prioritization
 Research-only fleet ranking defaults to P1 (ascending conservative RUL bound, then point RUL and engine ID). Independent urgency tiers and reason codes accompany ranking; capacity selects review candidates without changing tiers. Run `python -m src.fleet_prioritization.experiment` and `python -m src.fleet_prioritization.benchmark` to reproduce reports. See [model card](docs/fleet_prioritization_model_card.md).
+
+### Unified intelligence
+
+Use `src.intelligence.HealthIntelligenceEngine` for fleet and individual assessments, temporal history, on-demand SHAP and JSON reports. See [architecture](docs/unified_intelligence_architecture.md). Research-only; not certified maintenance guidance.

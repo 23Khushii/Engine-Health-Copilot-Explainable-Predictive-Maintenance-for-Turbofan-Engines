@@ -76,3 +76,7 @@ Initial local regression: 1118 passed, 33 existing warnings, 60.54 s. Final regr
 
 ## Fleet prioritization
 Prior local failure-risk regression: 1122 passed, 33 warnings, 58.72 s. Fleet isolated tests: 9 passed. Development and official saved-report evaluation reproduced in packaging environment; live inference and full local regression pending (expected 1131 tests).
+
+## Unified intelligence
+
+Isolated orchestration tests: 11 passed using injected inference. Previous local fleet regression: 1131 passed, 33 warnings, 46.74 s. Live model parity, SHAP integration and full regression pending.
