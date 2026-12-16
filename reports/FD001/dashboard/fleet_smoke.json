@@ -1,0 +1,38 @@
+{
+  "passed": 4,
+  "total": 4,
+  "scenarios": [
+    {
+      "capacity": 20,
+      "passed": true,
+      "checks": 9,
+      "seconds": 13.184430499968585,
+      "selected": 20,
+      "urgent_not_selected": 0
+    },
+    {
+      "capacity": 5,
+      "passed": true,
+      "checks": 9,
+      "seconds": 0.35466620000079274,
+      "selected": 5,
+      "urgent_not_selected": 10
+    },
+    {
+      "capacity": 0,
+      "passed": true,
+      "checks": 9,
+      "seconds": 0.31524790002731606,
+      "selected": 0,
+      "urgent_not_selected": 15
+    },
+    {
+      "capacity": 100,
+      "passed": true,
+      "checks": 9,
+      "seconds": 0.330952399992384,
+      "selected": 100,
+      "urgent_not_selected": 0
+    }
+  ]
+}
