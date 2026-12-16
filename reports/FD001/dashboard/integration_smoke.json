@@ -1,0 +1,81 @@
+{
+  "passed": 15,
+  "total": 15,
+  "scenarios": [
+    {
+      "name": "backend configuration",
+      "passed": true,
+      "seconds": 1.268258199968841
+    },
+    {
+      "name": "engine assessment",
+      "passed": true,
+      "seconds": 9.198956899985205
+    },
+    {
+      "name": "follow-up",
+      "passed": true,
+      "seconds": 0.1786378999822773
+    },
+    {
+      "name": "SHAP explanation",
+      "passed": true,
+      "seconds": 4.029983900021762
+    },
+    {
+      "name": "history",
+      "passed": true,
+      "seconds": 0.21281709999311715
+    },
+    {
+      "name": "comparison",
+      "passed": true,
+      "seconds": 0.35312549996888265
+    },
+    {
+      "name": "ambiguous reference",
+      "passed": true,
+      "seconds": 0.004562299989629537
+    },
+    {
+      "name": "top five",
+      "passed": true,
+      "seconds": 1.3206000999780372
+    },
+    {
+      "name": "fleet summary",
+      "passed": true,
+      "seconds": 1.413424100028351
+    },
+    {
+      "name": "evidence",
+      "passed": true,
+      "seconds": 1.6633683000109158
+    },
+    {
+      "name": "unsupported question",
+      "passed": true,
+      "seconds": 0.04970339999999851
+    },
+    {
+      "name": "blocked input",
+      "passed": true,
+      "seconds": 0.0037752999924123287
+    },
+    {
+      "name": "invalid engine",
+      "passed": true,
+      "seconds": 0.00452040001982823
+    },
+    {
+      "name": "isolation, export and reset",
+      "passed": true,
+      "seconds": 0.9302509999834001
+    },
+    {
+      "name": "benchmark reproduction and charts",
+      "passed": true,
+      "seconds": 0.0666017000330612
+    }
+  ]
+}

@@ -62,3 +62,37 @@ class ApiClient:
 
     def explain(self, engine_id):
         return self._get(self._engine_path(engine_id) + '/explain')
+
+    def _post(self, path, body):
+        try:
+            response = self.transport.post(self.base_url + path, json=body, timeout=(3.05, 120))
+        except requests.RequestException as exc:
+            raise ChatRequestError('Chat request failed; server state may have changed. Reset or start a new chat.') from exc
+        if response.status_code != 200:
+            message = 'Session expired or unavailable. Start a new chat.' if response.status_code == 404 else 'Chat request failed. Check the API terminal.'
+            raise ChatRequestError(message, response.status_code)
+        try:
+            data = response.json()
+        except ValueError as exc:
+            raise ChatRequestError('Invalid chat response JSON; start a new chat.') from exc
+        if not isinstance(data, dict):
+            raise ChatRequestError('Unexpected chat response format.')
+        return data
+
+    def chat(self, question, session_id=None):
+        body = {'question': question}
+        if session_id is not None:
+            body['session_id'] = session_id
+        return self._post('/api/v1/copilot/chat', body)
+
+    def reset_chat(self, session_id):
+        return self._post('/api/v1/copilot/reset', {'session_id': session_id})
+
+    def models(self):
+        return self._get('/api/v1/models')
+
+
+class ChatRequestError(DashboardError):
+    def __init__(self, message, status_code=None):
+        super().__init__(message)
+        self.status_code = status_code
