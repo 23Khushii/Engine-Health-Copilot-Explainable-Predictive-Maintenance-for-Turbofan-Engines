@@ -549,3 +549,6 @@ H6 is the selected RUL-capped composite index. Development correlation 0.890866;
 R2 is frozen from development comparison: interval ramp with bounded anomaly boost, horizons 10/25/50 cycles, alert threshold 50. Categories use cutoffs 20/40/60/80; Moderate spans the alert threshold. Scores are heuristic urgency indices, not probabilities. Zero does not establish absence of risk. R4 remains exploratory. Development has no positive 10-cycle events. Official benchmark uses previously evaluated test engines; no tuning on these results. H6 and 90% empirical intervals are required for benchmark reproduction. Research prototype, not an aviation maintenance decision system.
 
 Run `python -m src.failure_risk.benchmark` for the frozen official comparison.
+
+### Fleet maintenance prioritization
+Research-only fleet ranking defaults to P1 (ascending conservative RUL bound, then point RUL and engine ID). Independent urgency tiers and reason codes accompany ranking; capacity selects review candidates without changing tiers. Run `python -m src.fleet_prioritization.experiment` and `python -m src.fleet_prioritization.benchmark` to reproduce reports. See [model card](docs/fleet_prioritization_model_card.md).
