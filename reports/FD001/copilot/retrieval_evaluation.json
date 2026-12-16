@@ -1,0 +1,433 @@
+{
+  "summary": {
+    "hit_at_1": 0.7777777777777778,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "mrr_at_5": 0.8888888888888888
+  },
+  "cases": [
+    {
+      "question": "How is the isolation forest early life reference fitted?",
+      "expected_source": "docs/anomaly_detection_model_card.md",
+      "rank": 1,
+      "hits": [
+        {
+          "id": "23a7d7db3cd594227bc0581229597ac0b5c9f0663c31fd5e2eb81bd6b8d7c0c6",
+          "text": "# Isolation Forest model card\n\n## Intended use\nResearch and portfolio demonstration of departure from early-life reference behavior on simulated FD001 turbofan histories. Not certified for maintenance decisions, not a fault classifier or calibrated failure probability.\n\n## Final configuration\nA3, 15 selected sensors, 60 features (raw, rolling mean, rolling standard deviation, initial deviation), rolling window 10, reference first 20 cycles, 200 trees, seed 42, 99th percentile, five consecutive anomalous cycles. Final fit uses 2,000 reference observations from 100 training engines (20,631 total observations). Threshold 0.5222348596232588. scikit-learn 1.7.2.\n\n## Artifacts\n`models/FD001/final_anomaly/anomaly_model.joblib` and `model_metadata.json`. Recorded model SHA-256 `eb3e366f1b9c3933338bd7112c0f19248cb2c0c8668c2059d5ba37dbf542714e`. Model binary not included in repository. Load only trusted local artifacts with matching versions. Local serialization round-trip passed; binary hash was reported by training, not independently verified from this report archive.\n\n## Inference\n```python\nfrom src.anomaly_detection.anomaly_inference import AnomalyInferenceEngine\nfrom src.preprocessing.data_loader import load_dataset\nengine = AnomalyInferenceEngine()\nprint(engine.predict_latest(load_dataset('FD001', 'train')).head())\n```\nUse complete contiguous observed histories starting at cycle 1.",
+          "start_line": 1,
+          "source": "docs/anomaly_detection_model_card.md",
+          "end_line": 19,
+          "distance": 0.2665479779243469
+        },
+        {
+          "id": "96795f7ef716ca8d220a30e196737a14bfc01eaae7f9d3b2e00d73d4f66fb822",
+          "text": "ection reused 400 correlated retrospective points from 80 engines; it is not an independent estimate. Only FD001 has been evaluated. Cross-version scikit-learn deserialization reproduced the benchmark but is unsupported in general. This is a simulated-data research prototype, not a certified aviation maintenance system.\n",
+          "end_line": 15,
+          "start_line": 15,
+          "source": "docs/lstm_model_card.md",
+          "distance": 0.35241013765335083
+        },
+        {
+          "id": "bc3cefe3d98d777d97f5805d25a347227c362c5132e9813b1c42e91c1b2b2323",
+          "text": " fresh clone alone cannot run inference. Use complete observed histories starting at cycle 1 with the original raw schema. `predict` returns historical predictions; `predict_latest` returns one row per engine; `predict_engine(history, engine_id)` returns the latest prediction for a selected engine. `Model_Disagreement` is an absolute difference, not calibrated uncertainty.\n\nThe hybrid has positive mean error of 7.506 cycles and a 65% late-prediction rate. Critical results use only 19 engines; near-failure results use 33. Development selection reused 400 correlated retrospective points from 80 engines; it is not an independent estimate. Only FD001 has been evaluated. Cross-version scikit-learn deserialization reproduced the benchmark but is unsupported in general. This is a simulated-data research prototype, not a certified aviation maintenance system.\n",
+          "end_line": 24,
+          "source": "docs/hybrid_model_card.md",
+          "start_line": 22,
+          "distance": 0.37041258811950684
+        },
+        {
+          "id": "06bdcd6c0df233faa8a00d00d818300fa45501f2f10987726e9cb729040bbeff",
+          "text": "# Explainability model card\n\n## Intended use\n\nResearch and portfolio interpretation of FD001 RUL predictions. Not certified maintenance guidance or fault diagnosis.\n\n## Method\n\nTreeSHAP, SHAP 0.48.0, tree-path-dependent reference, raw XGBoost output, 76 engineered features. Baseline plus signed feature contributions reconstructs raw RUL; clipping adjustment reconciles to [0,175]. Group contributions sum by sensor ID, retaining engine age separately. Hybrid output = 0.55 \u00d7 (baseline + feature contributions + clipping adjustment) + 0.45 \u00d7 LSTM output.\n\n## Interface\n\n`ShapEngine.explain(history, latest=True, batch_size=128)` returns summary, engineered features and contributions. Supply contiguous raw engine histories starting at cycle 1. `aggregate_sensors(values)` and `global_importance(values)` provide grouped and global results. `reconcile(summary, values, hybrid)` returns reconciliation and weighted contributions.\n\n## Verification\n\nThree dedicated tests passed; full local suite 1088 passed. Saved stage maximum raw reconstruction error 0.0005922 cycles; hybrid maximum 0.00004284 cycles. These measure arithmetic fidelity, not RUL prediction accuracy.\n\n## Constraints\n\nRequires trusted local trained artifacts and matching preprocessing. Explanations describe model behaviour; no physical causal claims, no LSTM sensor attributions, no calibrated uncertainty. Global rankings use tra",
+          "end_line": 21,
+          "source": "docs/explainability_model_card.md",
+          "start_line": 1,
+          "distance": 0.3735215663909912
+        },
+        {
+          "id": "5c1fbd0cec14f7162b37532ccf8aeccc8d02d8b556bf745e76f02f6cdbdd7a73",
+          "text": "# Uncertainty model card\n\n## Empirical RUL uncertainty (U2)\n\nSelected predicted-RUL-conditioned symmetric residual intervals using 400 out-of-fold observations from 80 development engines. Default target 90%; 80% and 95% supported. Margins change at 50 and 100 cycles. Lower bounds clipped at zero; upper bounds uncapped. Development 90% coverage 90%, mean width 88.33 cycles; critical coverage 94.03% (63/67), width 15.11 cycles. All-points engine coverage 68.75%. Official benchmark evaluated after selection, without tuning.\n\n```text\n Target_Coverage  Coverage      Width    Winkler  Lower_Miss  Upper_Miss\n            0.80      0.86  51.773617  60.481922        0.09        0.05\n            0.90      0.92  72.295049  76.309230        0.04        0.04\n            0.95      0.99 109.927298 110.407838        0.01        0.00\n```\n\nThese are empirical conformal-inspired intervals, not formal split-conformal guarantees. Models were selected on development data and refitted on all training engines; repeated engine observations are dependent. The official benchmark was previously evaluated for point prediction. No independent calibration cohort exists. Lower misses mean actual RUL below the lower bound; intervals are not safety guarantees or failure probabilities.\n\nInterface: `UncertaintyInferenceEngine().predict_latest(raw_df, coverage=.9)`. Output adds Target_Coverage, RUL_Lower, RUL_Uppe",
+          "source": "docs/uncertainty_model_card.md",
+          "start_line": 1,
+          "end_line": 16,
+          "distance": 0.39639461040496826
+        }
+      ]
+    },
+    {
+      "question": "What are the limitations of SHAP feature attribution?",
+      "expected_source": "docs/explainability_model_card.md",
+      "rank": 2,
+      "hits": [
+        {
+          "id": "0d4a4ae785c9150684fb8595b8b3441ade7f4e3ecf710933a3bda8c412f26b65",
+          "text": "# Unified health intelligence\n\n`HealthIntelligenceEngine` lazily initializes and reuses the existing R2 inference chain (H6, U2 at 90%, hybrid and anomaly). Fleet assessment invokes that chain once, then uses P1 ranking and optional capacity allocation. Individual assessments have no fleet-relative rank. Temporal assessments return all observed cycles. SHAP is lazy and reconciles XGBoost contributions with the hybrid output; it loads its own XGBoost instance and performs additional inference for verification. Separate calls recompute predictions; there is no cross-request cache or concurrency guarantee.\n\nThe interface returns pandas frames for fleet/history, dictionaries for individual assessments and explanations, and strict JSON-compatible report dictionaries. Model info describes frozen configuration, not artifact provenance. Reports are research-only: risk scores are not probabilities, intervals lack formal coverage guarantees, and ranking is not an operational maintenance schedule. Urgent unselected engines are counted independently of capacity.\n\nRun `python -m src.intelligence.benchmark` with local model artifacts and data. Cold/warm timings are descriptive, not a performance guarantee. Dedicated tests use injected fake inference and do not establish model parity. Live parity and full regression remain required. Existing scaler compatibility warning remains unresolved.\n",
+          "end_line": 7,
+          "start_line": 1,
+          "source": "docs/unified_intelligence_architecture.md",
+          "distance": 0.3605831265449524
+        },
+        {
+          "id": "06bdcd6c0df233faa8a00d00d818300fa45501f2f10987726e9cb729040bbeff",
+          "text": "# Explainability model card\n\n## Intended use\n\nResearch and portfolio interpretation of FD001 RUL predictions. Not certified maintenance guidance or fault diagnosis.\n\n## Method\n\nTreeSHAP, SHAP 0.48.0, tree-path-dependent reference, raw XGBoost output, 76 engineered features. Baseline plus signed feature contributions reconstructs raw RUL; clipping adjustment reconciles to [0,175]. Group contributions sum by sensor ID, retaining engine age separately. Hybrid output = 0.55 \u00d7 (baseline + feature contributions + clipping adjustment) + 0.45 \u00d7 LSTM output.\n\n## Interface\n\n`ShapEngine.explain(history, latest=True, batch_size=128)` returns summary, engineered features and contributions. Supply contiguous raw engine histories starting at cycle 1. `aggregate_sensors(values)` and `global_importance(values)` provide grouped and global results. `reconcile(summary, values, hybrid)` returns reconciliation and weighted contributions.\n\n## Verification\n\nThree dedicated tests passed; full local suite 1088 passed. Saved stage maximum raw reconstruction error 0.0005922 cycles; hybrid maximum 0.00004284 cycles. These measure arithmetic fidelity, not RUL prediction accuracy.\n\n## Constraints\n\nRequires trusted local trained artifacts and matching preprocessing. Explanations describe model behaviour; no physical causal claims, no LSTM sensor attributions, no calibrated uncertainty. Global rankings use tra",
+          "end_line": 21,
+          "source": "docs/explainability_model_card.md",
+          "start_line": 1,
+          "distance": 0.36187636852264404
+        },
+        {
+          "id": "5c1fbd0cec14f7162b37532ccf8aeccc8d02d8b556bf745e76f02f6cdbdd7a73",
+          "text": "# Uncertainty model card\n\n## Empirical RUL uncertainty (U2)\n\nSelected predicted-RUL-conditioned symmetric residual intervals using 400 out-of-fold observations from 80 development engines. Default target 90%; 80% and 95% supported. Margins change at 50 and 100 cycles. Lower bounds clipped at zero; upper bounds uncapped. Development 90% coverage 90%, mean width 88.33 cycles; critical coverage 94.03% (63/67), width 15.11 cycles. All-points engine coverage 68.75%. Official benchmark evaluated after selection, without tuning.\n\n```text\n Target_Coverage  Coverage      Width    Winkler  Lower_Miss  Upper_Miss\n            0.80      0.86  51.773617  60.481922        0.09        0.05\n            0.90      0.92  72.295049  76.309230        0.04        0.04\n            0.95      0.99 109.927298 110.407838        0.01        0.00\n```\n\nThese are empirical conformal-inspired intervals, not formal split-conformal guarantees. Models were selected on development data and refitted on all training engines; repeated engine observations are dependent. The official benchmark was previously evaluated for point prediction. No independent calibration cohort exists. Lower misses mean actual RUL below the lower bound; intervals are not safety guarantees or failure probabilities.\n\nInterface: `UncertaintyInferenceEngine().predict_latest(raw_df, coverage=.9)`. Output adds Target_Coverage, RUL_Lower, RUL_Uppe",
+          "source": "docs/uncertainty_model_card.md",
+          "start_line": 1,
+          "end_line": 16,
+          "distance": 0.3863299489021301
+        },
+        {
+          "id": "96795f7ef716ca8d220a30e196737a14bfc01eaae7f9d3b2e00d73d4f66fb822",
+          "text": "ection reused 400 correlated retrospective points from 80 engines; it is not an independent estimate. Only FD001 has been evaluated. Cross-version scikit-learn deserialization reproduced the benchmark but is unsupported in general. This is a simulated-data research prototype, not a certified aviation maintenance system.\n",
+          "source": "docs/lstm_model_card.md",
+          "start_line": 15,
+          "end_line": 15,
+          "distance": 0.3890078067779541
+        },
+        {
+          "id": "9f4a0941508206c790dea3f826f918f5d7534f8436bac917c08bd5d930396011",
+          "text": "# Copilot engineering knowledge\n\nThe FD001 unified intelligence engine uses a 55% XGBoost and 45% LSTM hybrid RUL estimate in cycles. U2 empirical intervals target 90% coverage by default, without formal guarantees. H6 is the health configuration, R2 is the heuristic multi-horizon risk method, and P1 ranks by conservative lower RUL bound. Risk scores are not probabilities. Fleet rank is relative to the supplied fleet, not an optimized maintenance schedule.\n\nSHAP attributes XGBoost model output to features, not physical failure causes. The hybrid explanation includes weighted LSTM output, not LSTM feature attribution. The system is a research prototype, not certified aviation maintenance guidance. No calendar failure date can be inferred from cycle predictions alone.\n\nLive engine values must come from the intelligence tools. Saved fleet reports are benchmark snapshots, not live telemetry. Do not infer missing facts or interpret uncertainty bounds as guarantees.\n",
+          "end_line": 7,
+          "source": "docs/copilot_knowledge.md",
+          "start_line": 1,
+          "distance": 0.39536774158477783
+        }
+      ]
+    },
+    {
+      "question": "What is the bounded anomaly boost in R2?",
+      "expected_source": "docs/failure_risk_model_card.md",
+      "rank": 2,
+      "hits": [
+        {
+          "id": "1859311b0a33cd790bf0264c1053d34cb0fe4c3673091b185e46d7d1229d72e4",
+          "text": "ata_loader import load_dataset\nengine = AnomalyInferenceEngine()\nprint(engine.predict_latest(load_dataset('FD001', 'train')).head())\n```\nUse complete contiguous observed histories starting at cycle 1. Higher score indicates greater departure; `Is_Anomalous` is a point alert, `Persistent_Alert` requires five consecutive anomalous cycles. No future observations or RUL labels are needed at inference.\n\n## Evaluation and limitations\nDevelopment P5: 0/80 early-life engines alerted, 80/80 late-life engines alerted, late observation alert rate 99.8558%, median first-alert RUL 45.5 cycles. No explicit anomaly labels, no independent calibration, no official test anomaly evaluation yet. FD001 only; operating regime shifts and sensor faults may affect scores. First alert is not verified fault onset. Final training endpoints all alert (in-sample). Selection on the same development folds may be optimistic. Full local regression: 1085 passed, 33 warnings, 53.02 seconds. Existing LSTM scaler version warnings remain unresolved.\n",
+          "end_line": 22,
+          "source": "docs/anomaly_detection_model_card.md",
+          "start_line": 15,
+          "distance": 0.34322208166122437
+        },
+        {
+          "id": "b417075736aa1e18bf3a41e58c92fdd3baa5602a795d99d1ca63bb485db01f91",
+          "text": "# Failure risk model card\n## Failure risk assessment (FD001)\n\nR2 is frozen from development comparison: interval ramp with bounded anomaly boost, horizons 10/25/50 cycles, alert threshold 50. Categories use cutoffs 20/40/60/80; Moderate spans the alert threshold. Scores are heuristic urgency indices, not probabilities. Zero does not establish absence of risk. R4 remains exploratory. Development has no positive 10-cycle events. Official benchmark uses previously evaluated test engines; no tuning on these results. H6 and 90% empirical intervals are required for benchmark reproduction. Research prototype, not an aviation maintenance decision system.\n\nOfficial saved-prediction evaluation: 10 cycles 6/7 detected; 25 cycles 15/19; 50 cycles 29/33. Four short-term misses remain. No independent model rerun.\n",
+          "end_line": 6,
+          "start_line": 1,
+          "source": "docs/failure_risk_model_card.md",
+          "distance": 0.36084651947021484
+        },
+        {
+          "id": "5c1fbd0cec14f7162b37532ccf8aeccc8d02d8b556bf745e76f02f6cdbdd7a73",
+          "text": "# Uncertainty model card\n\n## Empirical RUL uncertainty (U2)\n\nSelected predicted-RUL-conditioned symmetric residual intervals using 400 out-of-fold observations from 80 development engines. Default target 90%; 80% and 95% supported. Margins change at 50 and 100 cycles. Lower bounds clipped at zero; upper bounds uncapped. Development 90% coverage 90%, mean width 88.33 cycles; critical coverage 94.03% (63/67), width 15.11 cycles. All-points engine coverage 68.75%. Official benchmark evaluated after selection, without tuning.\n\n```text\n Target_Coverage  Coverage      Width    Winkler  Lower_Miss  Upper_Miss\n            0.80      0.86  51.773617  60.481922        0.09        0.05\n            0.90      0.92  72.295049  76.309230        0.04        0.04\n            0.95      0.99 109.927298 110.407838        0.01        0.00\n```\n\nThese are empirical conformal-inspired intervals, not formal split-conformal guarantees. Models were selected on development data and refitted on all training engines; repeated engine observations are dependent. The official benchmark was previously evaluated for point prediction. No independent calibration cohort exists. Lower misses mean actual RUL below the lower bound; intervals are not safety guarantees or failure probabilities.\n\nInterface: `UncertaintyInferenceEngine().predict_latest(raw_df, coverage=.9)`. Output adds Target_Coverage, RUL_Lower, RUL_Uppe",
+          "start_line": 1,
+          "end_line": 16,
+          "source": "docs/uncertainty_model_card.md",
+          "distance": 0.38603776693344116
+        },
+        {
+          "id": "23a7d7db3cd594227bc0581229597ac0b5c9f0663c31fd5e2eb81bd6b8d7c0c6",
+          "text": "# Isolation Forest model card\n\n## Intended use\nResearch and portfolio demonstration of departure from early-life reference behavior on simulated FD001 turbofan histories. Not certified for maintenance decisions, not a fault classifier or calibrated failure probability.\n\n## Final configuration\nA3, 15 selected sensors, 60 features (raw, rolling mean, rolling standard deviation, initial deviation), rolling window 10, reference first 20 cycles, 200 trees, seed 42, 99th percentile, five consecutive anomalous cycles. Final fit uses 2,000 reference observations from 100 training engines (20,631 total observations). Threshold 0.5222348596232588. scikit-learn 1.7.2.\n\n## Artifacts\n`models/FD001/final_anomaly/anomaly_model.joblib` and `model_metadata.json`. Recorded model SHA-256 `eb3e366f1b9c3933338bd7112c0f19248cb2c0c8668c2059d5ba37dbf542714e`. Model binary not included in repository. Load only trusted local artifacts with matching versions. Local serialization round-trip passed; binary hash was reported by training, not independently verified from this report archive.\n\n## Inference\n```python\nfrom src.anomaly_detection.anomaly_inference import AnomalyInferenceEngine\nfrom src.preprocessing.data_loader import load_dataset\nengine = AnomalyInferenceEngine()\nprint(engine.predict_latest(load_dataset('FD001', 'train')).head())\n```\nUse complete contiguous observed histories starting at cycle 1.",
+          "start_line": 1,
+          "source": "docs/anomaly_detection_model_card.md",
+          "end_line": 19,
+          "distance": 0.38653063774108887
+        },
+        {
+          "id": "199f461c493c2a29768c0ad2f9f6847f97d255f61ce6dec7ccef64b0d67681a7",
+          "text": "er bound; intervals are not safety guarantees or failure probabilities.\n\nInterface: `UncertaintyInferenceEngine().predict_latest(raw_df, coverage=.9)`. Output adds Target_Coverage, RUL_Lower, RUL_Upper, Interval_Width. Intended for research demonstrations only.\n",
+          "start_line": 14,
+          "source": "docs/uncertainty_model_card.md",
+          "end_line": 16,
+          "distance": 0.3871808648109436
+        }
+      ]
+    },
+    {
+      "question": "How does P1 rank maintenance candidates?",
+      "expected_source": "docs/fleet_prioritization_model_card.md",
+      "rank": 1,
+      "hits": [
+        {
+          "id": "5520eb0d994a46d6a5e940c10a9c9b909e86fc6f5e59a17475b060d5d6b7d67c",
+          "text": "# Fleet prioritization model card\n\nResearch prototype, not certified maintenance guidance. P1 selected using development mean NDCG at all four capacities (highest among five candidates); no official metrics used in selection. P4 is an alternative tier-first ranking, not the default. P1 does not guarantee tier-first ordering; review all urgent flags separately even when capacity is exhausted. Tiers use point RUL or R2 score >=50 at 10/25/50 cycles, then persistent anomaly, lower bound <=50 or health <40. These thresholds and P4 weights are heuristic. Scores are not probabilities. Capacity is a count of review candidates, not a scheduling optimizer.\n\nDevelopment: 80 engines, five retrospective ordinal observation scenarios, 400 observations. Scenarios are not simultaneous real fleets; engines recur across scenarios and underlying training folds overlap. Critical label actual RUL <=25. Only scenario five contains critical events (67); recall undefined in other scenarios. Precision averages include zero-event scenarios. NDCG relevance 1/(1+actual RUL), rank correlation positive means earlier rank for lower RUL. Capacity rounded up. Official benchmark uses saved R2 predictions from 100 engines, previously evaluated; not independent prospective validation. No actual RUL used for ranking. No live model execution in packaging environment. Existing scaler compatibility warning remains.\n",
+          "start_line": 1,
+          "end_line": 5,
+          "source": "docs/fleet_prioritization_model_card.md",
+          "distance": 0.29138410091400146
+        },
+        {
+          "id": "9f4a0941508206c790dea3f826f918f5d7534f8436bac917c08bd5d930396011",
+          "text": "# Copilot engineering knowledge\n\nThe FD001 unified intelligence engine uses a 55% XGBoost and 45% LSTM hybrid RUL estimate in cycles. U2 empirical intervals target 90% coverage by default, without formal guarantees. H6 is the health configuration, R2 is the heuristic multi-horizon risk method, and P1 ranks by conservative lower RUL bound. Risk scores are not probabilities. Fleet rank is relative to the supplied fleet, not an optimized maintenance schedule.\n\nSHAP attributes XGBoost model output to features, not physical failure causes. The hybrid explanation includes weighted LSTM output, not LSTM feature attribution. The system is a research prototype, not certified aviation maintenance guidance. No calendar failure date can be inferred from cycle predictions alone.\n\nLive engine values must come from the intelligence tools. Saved fleet reports are benchmark snapshots, not live telemetry. Do not infer missing facts or interpret uncertainty bounds as guarantees.\n",
+          "start_line": 1,
+          "end_line": 7,
+          "source": "docs/copilot_knowledge.md",
+          "distance": 0.3716212511062622
+        },
+        {
+          "id": "96795f7ef716ca8d220a30e196737a14bfc01eaae7f9d3b2e00d73d4f66fb822",
+          "text": "ection reused 400 correlated retrospective points from 80 engines; it is not an independent estimate. Only FD001 has been evaluated. Cross-version scikit-learn deserialization reproduced the benchmark but is unsupported in general. This is a simulated-data research prototype, not a certified aviation maintenance system.\n",
+          "end_line": 15,
+          "start_line": 15,
+          "source": "docs/lstm_model_card.md",
+          "distance": 0.38918524980545044
+        },
+        {
+          "id": "0d4a4ae785c9150684fb8595b8b3441ade7f4e3ecf710933a3bda8c412f26b65",
+          "text": "# Unified health intelligence\n\n`HealthIntelligenceEngine` lazily initializes and reuses the existing R2 inference chain (H6, U2 at 90%, hybrid and anomaly). Fleet assessment invokes that chain once, then uses P1 ranking and optional capacity allocation. Individual assessments have no fleet-relative rank. Temporal assessments return all observed cycles. SHAP is lazy and reconciles XGBoost contributions with the hybrid output; it loads its own XGBoost instance and performs additional inference for verification. Separate calls recompute predictions; there is no cross-request cache or concurrency guarantee.\n\nThe interface returns pandas frames for fleet/history, dictionaries for individual assessments and explanations, and strict JSON-compatible report dictionaries. Model info describes frozen configuration, not artifact provenance. Reports are research-only: risk scores are not probabilities, intervals lack formal coverage guarantees, and ranking is not an operational maintenance schedule. Urgent unselected engines are counted independently of capacity.\n\nRun `python -m src.intelligence.benchmark` with local model artifacts and data. Cold/warm timings are descriptive, not a performance guarantee. Dedicated tests use injected fake inference and do not establish model parity. Live parity and full regression remain required. Existing scaler compatibility warning remains unresolved.\n",
+          "start_line": 1,
+          "end_line": 7,
+          "source": "docs/unified_intelligence_architecture.md",
+          "distance": 0.3901981711387634
+        },
+        {
+          "id": "6c8e5fea6fa7a05494255bc08032796ca1b9a80600eeea6b087820d77857c330",
+          "text": "# Health scoring model card\n\nDefault H6: min(R, 0.5 R + 0.3 A + 0.2 U), where R and U are point RUL and 90% lower bound divided by 175 and multiplied by 100; A is threshold-relative anomaly health. Categories use 20-point bins. Use `HealthInferenceEngine().predict_latest(history)`. The score is an experimental index, not physical health, failure probability or certified maintenance advice. RUL and its lower bound are dependent; anomaly penalties can be weak and the intervals lack formal coverage guarantees.\n",
+          "source": "docs/health_scoring_model_card.md",
+          "end_line": 3,
+          "start_line": 1,
+          "distance": 0.3953554034233093
+        }
+      ]
+    },
+    {
+      "question": "What is the H6 health index formula?",
+      "expected_source": "docs/health_scoring_model_card.md",
+      "rank": 1,
+      "hits": [
+        {
+          "id": "6c8e5fea6fa7a05494255bc08032796ca1b9a80600eeea6b087820d77857c330",
+          "text": "# Health scoring model card\n\nDefault H6: min(R, 0.5 R + 0.3 A + 0.2 U), where R and U are point RUL and 90% lower bound divided by 175 and multiplied by 100; A is threshold-relative anomaly health. Categories use 20-point bins. Use `HealthInferenceEngine().predict_latest(history)`. The score is an experimental index, not physical health, failure probability or certified maintenance advice. RUL and its lower bound are dependent; anomaly penalties can be weak and the intervals lack formal coverage guarantees.\n",
+          "end_line": 3,
+          "source": "docs/health_scoring_model_card.md",
+          "start_line": 1,
+          "distance": 0.2952432632446289
+        },
+        {
+          "id": "0d4a4ae785c9150684fb8595b8b3441ade7f4e3ecf710933a3bda8c412f26b65",
+          "text": "# Unified health intelligence\n\n`HealthIntelligenceEngine` lazily initializes and reuses the existing R2 inference chain (H6, U2 at 90%, hybrid and anomaly). Fleet assessment invokes that chain once, then uses P1 ranking and optional capacity allocation. Individual assessments have no fleet-relative rank. Temporal assessments return all observed cycles. SHAP is lazy and reconciles XGBoost contributions with the hybrid output; it loads its own XGBoost instance and performs additional inference for verification. Separate calls recompute predictions; there is no cross-request cache or concurrency guarantee.\n\nThe interface returns pandas frames for fleet/history, dictionaries for individual assessments and explanations, and strict JSON-compatible report dictionaries. Model info describes frozen configuration, not artifact provenance. Reports are research-only: risk scores are not probabilities, intervals lack formal coverage guarantees, and ranking is not an operational maintenance schedule. Urgent unselected engines are counted independently of capacity.\n\nRun `python -m src.intelligence.benchmark` with local model artifacts and data. Cold/warm timings are descriptive, not a performance guarantee. Dedicated tests use injected fake inference and do not establish model parity. Live parity and full regression remain required. Existing scaler compatibility warning remains unresolved.\n",
+          "source": "docs/unified_intelligence_architecture.md",
+          "end_line": 7,
+          "start_line": 1,
+          "distance": 0.40614867210388184
+        },
+        {
+          "id": "9f4a0941508206c790dea3f826f918f5d7534f8436bac917c08bd5d930396011",
+          "text": "# Copilot engineering knowledge\n\nThe FD001 unified intelligence engine uses a 55% XGBoost and 45% LSTM hybrid RUL estimate in cycles. U2 empirical intervals target 90% coverage by default, without formal guarantees. H6 is the health configuration, R2 is the heuristic multi-horizon risk method, and P1 ranks by conservative lower RUL bound. Risk scores are not probabilities. Fleet rank is relative to the supplied fleet, not an optimized maintenance schedule.\n\nSHAP attributes XGBoost model output to features, not physical failure causes. The hybrid explanation includes weighted LSTM output, not LSTM feature attribution. The system is a research prototype, not certified aviation maintenance guidance. No calendar failure date can be inferred from cycle predictions alone.\n\nLive engine values must come from the intelligence tools. Saved fleet reports are benchmark snapshots, not live telemetry. Do not infer missing facts or interpret uncertainty bounds as guarantees.\n",
+          "end_line": 7,
+          "start_line": 1,
+          "source": "docs/copilot_knowledge.md",
+          "distance": 0.42323946952819824
+        },
+        {
+          "id": "b417075736aa1e18bf3a41e58c92fdd3baa5602a795d99d1ca63bb485db01f91",
+          "text": "# Failure risk model card\n## Failure risk assessment (FD001)\n\nR2 is frozen from development comparison: interval ramp with bounded anomaly boost, horizons 10/25/50 cycles, alert threshold 50. Categories use cutoffs 20/40/60/80; Moderate spans the alert threshold. Scores are heuristic urgency indices, not probabilities. Zero does not establish absence of risk. R4 remains exploratory. Development has no positive 10-cycle events. Official benchmark uses previously evaluated test engines; no tuning on these results. H6 and 90% empirical intervals are required for benchmark reproduction. Research prototype, not an aviation maintenance decision system.\n\nOfficial saved-prediction evaluation: 10 cycles 6/7 detected; 25 cycles 15/19; 50 cycles 29/33. Four short-term misses remain. No independent model rerun.\n",
+          "source": "docs/failure_risk_model_card.md",
+          "start_line": 1,
+          "end_line": 6,
+          "distance": 0.47248709201812744
+        },
+        {
+          "id": "199f461c493c2a29768c0ad2f9f6847f97d255f61ce6dec7ccef64b0d67681a7",
+          "text": "er bound; intervals are not safety guarantees or failure probabilities.\n\nInterface: `UncertaintyInferenceEngine().predict_latest(raw_df, coverage=.9)`. Output adds Target_Coverage, RUL_Lower, RUL_Upper, Interval_Width. Intended for research demonstrations only.\n",
+          "source": "docs/uncertainty_model_card.md",
+          "end_line": 16,
+          "start_line": 14,
+          "distance": 0.4726242423057556
+        }
+      ]
+    },
+    {
+      "question": "What are the static hybrid fusion weights?",
+      "expected_source": "docs/hybrid_model_card.md",
+      "rank": 1,
+      "hits": [
+        {
+          "id": "1117bd4c35de7f80507382138009b91891a4347b03ed491f8fe5c65f798f016d",
+          "text": "# Hybrid model card\n\nFrozen static fusion: 0.55 \u00d7 XGBoost + 0.45 \u00d7 LSTM. XGBoost uses F5, cap 175, refinement trial 31, unweighted training and 1235 trees; LSTM uses S75. Both predictions are clipped to [0,175]. Selection used development CV only: 211 candidate rows including repeated endpoints and standalone models. The selected balance is not the minimum of every metric. Development RMSE 31.521083, MAE 20.017462, critical RMSE 3.950319.\n\n## Official test\n\n| Model | RMSE | MAE | R\u00b2 | NASA score | Critical RMSE (RUL \u2264 25) |\n|---|---:|---:|---:|---:|---:|\n| XGBoost | 19.612500 | 13.722557 | 0.777256 | 1788.386830 | 5.924667 |\n| LSTM | 21.068561 | 14.759810 | 0.742954 | 3437.655615 | 4.697820 |\n| Hybrid | 18.572968 | 12.639610 | 0.800243 | 1420.194715 | 4.897013 |\n\n```python\nfrom src.models.hybrid_inference import HybridInferenceEngine\nfrom src.preprocessing.data_loader import load_dataset\n\nengine = HybridInferenceEngine()\nhistory = load_dataset(\"FD001\", \"test\")\nprint(engine.predict_latest(history))\n```\n\nRequires trusted local final model artifacts under `models/FD001/final_xgboost/` and `models/FD001/final_lstm/`, and `configs/hybrid_final.yaml`. Artifacts are not included in Git; a fresh clone alone cannot run inference. Use complete observed histories starting at cycle 1 with the original raw schema. `predict` returns historical predictions; `predict_latest` returns one row pe",
+          "source": "docs/hybrid_model_card.md",
+          "start_line": 1,
+          "end_line": 22,
+          "distance": 0.35353410243988037
+        },
+        {
+          "id": "9f4a0941508206c790dea3f826f918f5d7534f8436bac917c08bd5d930396011",
+          "text": "# Copilot engineering knowledge\n\nThe FD001 unified intelligence engine uses a 55% XGBoost and 45% LSTM hybrid RUL estimate in cycles. U2 empirical intervals target 90% coverage by default, without formal guarantees. H6 is the health configuration, R2 is the heuristic multi-horizon risk method, and P1 ranks by conservative lower RUL bound. Risk scores are not probabilities. Fleet rank is relative to the supplied fleet, not an optimized maintenance schedule.\n\nSHAP attributes XGBoost model output to features, not physical failure causes. The hybrid explanation includes weighted LSTM output, not LSTM feature attribution. The system is a research prototype, not certified aviation maintenance guidance. No calendar failure date can be inferred from cycle predictions alone.\n\nLive engine values must come from the intelligence tools. Saved fleet reports are benchmark snapshots, not live telemetry. Do not infer missing facts or interpret uncertainty bounds as guarantees.\n",
+          "end_line": 7,
+          "start_line": 1,
+          "source": "docs/copilot_knowledge.md",
+          "distance": 0.4261459708213806
+        },
+        {
+          "id": "b4ae8ff393b1b39cfe2b751b7b92fbe99d8302b780ee38ec05b1eed27a92ff7d",
+          "text": "30 | 5.924667 |\n| LSTM | 21.068561 | 14.759810 | 0.742954 | 3437.655615 | 4.697820 |\n| Hybrid | 18.572968 | 12.639610 | 0.800243 | 1420.194715 | 4.897013 |\n\nHybrid RMSE is 5.30% lower than XGBoost and 11.84% lower than LSTM; NASA score is 20.59% lower than XGBoost. LSTM has the lowest critical RMSE. Hybrid near-failure RMSE (RUL \u2264 50) is 5.761901, versus 6.011414 XGBoost and 7.320385 LSTM. No test-driven retuning was performed.\n\n## Verification and next steps\n\n1071 tests passed; local CPU predictions reproduced Colab within 0.001 cycles. See [testing report](testing_report.md). Unified inference is implemented. Anomaly detection, SHAP, uncertainty calibration, health scoring and maintenance prioritization remain Phase 3 work.\n\n## Limitations\n\nThe hybrid has positive mean error of 7.506 cycles and a 65% late-prediction rate. Critical results use only 19 engines; near-failure results use 33. Development selection reused 400 correlated retrospective points from 80 engines; it is not an independent estimate. Only FD001 has been evaluated. Cross-version scikit-learn deserialization reproduced the benchmark but is unsupported in general. This is a simulated-data research prototype, not a certified aviation maintenance system.\n",
+          "start_line": 13,
+          "end_line": 25,
+          "source": "docs/phase2_final_report.md",
+          "distance": 0.4278043508529663
+        },
+        {
+          "id": "0d4a4ae785c9150684fb8595b8b3441ade7f4e3ecf710933a3bda8c412f26b65",
+          "text": "# Unified health intelligence\n\n`HealthIntelligenceEngine` lazily initializes and reuses the existing R2 inference chain (H6, U2 at 90%, hybrid and anomaly). Fleet assessment invokes that chain once, then uses P1 ranking and optional capacity allocation. Individual assessments have no fleet-relative rank. Temporal assessments return all observed cycles. SHAP is lazy and reconciles XGBoost contributions with the hybrid output; it loads its own XGBoost instance and performs additional inference for verification. Separate calls recompute predictions; there is no cross-request cache or concurrency guarantee.\n\nThe interface returns pandas frames for fleet/history, dictionaries for individual assessments and explanations, and strict JSON-compatible report dictionaries. Model info describes frozen configuration, not artifact provenance. Reports are research-only: risk scores are not probabilities, intervals lack formal coverage guarantees, and ranking is not an operational maintenance schedule. Urgent unselected engines are counted independently of capacity.\n\nRun `python -m src.intelligence.benchmark` with local model artifacts and data. Cold/warm timings are descriptive, not a performance guarantee. Dedicated tests use injected fake inference and do not establish model parity. Live parity and full regression remain required. Existing scaler compatibility warning remains unresolved.\n",
+          "start_line": 1,
+          "source": "docs/unified_intelligence_architecture.md",
+          "end_line": 7,
+          "distance": 0.4377245306968689
+        },
+        {
+          "id": "e319f7c593ac78a695fc670a99cd0f1b44333fc1cfebbfe322419aa2c569048c",
+          "text": "# Phase 2 final report\n\n## Methodology\n\nFD001 simulated turbofan data: 100 training engines, 20,631 observations; 100 test engines, 13,096 observations. Statistical and linear baselines preceded XGBoost. Engine-level CV used 80 development engines and 400 retrospective cutoff points; inner engine splits controlled early stopping. Target caps, causal features, Optuna refinement and degradation weighting were compared. F5 cap175 trial31 with no weighting was selected; final XGBoost refit used 1235 trees. See [XGBoost development](xgboost_development.md).\n\nLSTM experiments compared 18 configurations across sequence lengths, architecture and feature modes. S75 selected for balanced performance; final refit used median 10 epochs. See [LSTM development](lstm_development.md). Static and adaptive fusion were explored on aligned development predictions; frozen 55:45 static fusion selected for simplicity and balanced accuracy. Both final models trained on all 100 training engines before official test evaluation.\n\n## Official test results\n\n| Model | RMSE | MAE | R\u00b2 | NASA score | Critical RMSE (RUL \u2264 25) |\n|---|---:|---:|---:|---:|---:|\n| XGBoost | 19.612500 | 13.722557 | 0.777256 | 1788.386830 | 5.924667 |\n| LSTM | 21.068561 | 14.759810 | 0.742954 | 3437.655615 | 4.697820 |\n| Hybrid | 18.572968 | 12.639610 | 0.800243 | 1420.194715 | 4.897013 |\n\nHybrid RMSE is 5.30% lower than XGBoost and",
+          "source": "docs/phase2_final_report.md",
+          "start_line": 1,
+          "end_line": 17,
+          "distance": 0.45893174409866333
+        }
+      ]
+    },
+    {
+      "question": "What is the S75 sequence architecture?",
+      "expected_source": "docs/lstm_model_card.md",
+      "rank": 1,
+      "hits": [
+        {
+          "id": "d78078f633f7b16602a599c37b738992ce9f09f7ac2f28812840e092b41c2587",
+          "text": "# LSTM model card\n\nSelected S75: 75-cycle sequences, 15 varying sensors, F0, two LSTM layers of 64 hidden units, dropout 0.2, 32-unit ReLU regression head. Packed sequences use the last valid recurrent state. Batch 128, AdamW learning rate 0.001, normalized MSE, cap and target scale 175, seed 42, 10 epochs. Final fit: 100 engines, 20,631 observations, Tesla T4, approximately 25.37 seconds training. Outputs are rescaled and clipped to [0,175].\n\nArtifacts: `lstm_model.pt`, `preprocessing.joblib`, `model_metadata.json` in `models/FD001/final_lstm/`. Load trusted artifacts only. Training checkpoint is not needed for inference.\n\nDevelopment RMSE 33.200784, MAE 21.942896, critical RMSE 3.997784. Official test metrics:\n\n| Model | RMSE | MAE | R\u00b2 | NASA score | Critical RMSE (RUL \u2264 25) |\n|---|---:|---:|---:|---:|---:|\n| XGBoost | 19.612500 | 13.722557 | 0.777256 | 1788.386830 | 5.924667 |\n| LSTM | 21.068561 | 14.759810 | 0.742954 | 3437.655615 | 4.697820 |\n| Hybrid | 18.572968 | 12.639610 | 0.800243 | 1420.194715 | 4.897013 |\n\nThe hybrid has positive mean error of 7.506 cycles and a 65% late-prediction rate. Critical results use only 19 engines; near-failure results use 33. Development selection reused 400 correlated retrospective points from 80 engines; it is not an independent estimate. Only FD001 has been evaluated. Cross-version scikit-learn deserialization reproduced the benchmark",
+          "start_line": 1,
+          "source": "docs/lstm_model_card.md",
+          "end_line": 15,
+          "distance": 0.35170239210128784
+        },
+        {
+          "id": "9f4a0941508206c790dea3f826f918f5d7534f8436bac917c08bd5d930396011",
+          "text": "# Copilot engineering knowledge\n\nThe FD001 unified intelligence engine uses a 55% XGBoost and 45% LSTM hybrid RUL estimate in cycles. U2 empirical intervals target 90% coverage by default, without formal guarantees. H6 is the health configuration, R2 is the heuristic multi-horizon risk method, and P1 ranks by conservative lower RUL bound. Risk scores are not probabilities. Fleet rank is relative to the supplied fleet, not an optimized maintenance schedule.\n\nSHAP attributes XGBoost model output to features, not physical failure causes. The hybrid explanation includes weighted LSTM output, not LSTM feature attribution. The system is a research prototype, not certified aviation maintenance guidance. No calendar failure date can be inferred from cycle predictions alone.\n\nLive engine values must come from the intelligence tools. Saved fleet reports are benchmark snapshots, not live telemetry. Do not infer missing facts or interpret uncertainty bounds as guarantees.\n",
+          "start_line": 1,
+          "source": "docs/copilot_knowledge.md",
+          "end_line": 7,
+          "distance": 0.4373255968093872
+        },
+        {
+          "id": "96795f7ef716ca8d220a30e196737a14bfc01eaae7f9d3b2e00d73d4f66fb822",
+          "text": "ection reused 400 correlated retrospective points from 80 engines; it is not an independent estimate. Only FD001 has been evaluated. Cross-version scikit-learn deserialization reproduced the benchmark but is unsupported in general. This is a simulated-data research prototype, not a certified aviation maintenance system.\n",
+          "source": "docs/lstm_model_card.md",
+          "end_line": 15,
+          "start_line": 15,
+          "distance": 0.4454392194747925
+        },
+        {
+          "id": "0d4a4ae785c9150684fb8595b8b3441ade7f4e3ecf710933a3bda8c412f26b65",
+          "text": "# Unified health intelligence\n\n`HealthIntelligenceEngine` lazily initializes and reuses the existing R2 inference chain (H6, U2 at 90%, hybrid and anomaly). Fleet assessment invokes that chain once, then uses P1 ranking and optional capacity allocation. Individual assessments have no fleet-relative rank. Temporal assessments return all observed cycles. SHAP is lazy and reconciles XGBoost contributions with the hybrid output; it loads its own XGBoost instance and performs additional inference for verification. Separate calls recompute predictions; there is no cross-request cache or concurrency guarantee.\n\nThe interface returns pandas frames for fleet/history, dictionaries for individual assessments and explanations, and strict JSON-compatible report dictionaries. Model info describes frozen configuration, not artifact provenance. Reports are research-only: risk scores are not probabilities, intervals lack formal coverage guarantees, and ranking is not an operational maintenance schedule. Urgent unselected engines are counted independently of capacity.\n\nRun `python -m src.intelligence.benchmark` with local model artifacts and data. Cold/warm timings are descriptive, not a performance guarantee. Dedicated tests use injected fake inference and do not establish model parity. Live parity and full regression remain required. Existing scaler compatibility warning remains unresolved.\n",
+          "start_line": 1,
+          "end_line": 7,
+          "source": "docs/unified_intelligence_architecture.md",
+          "distance": 0.4454704523086548
+        },
+        {
+          "id": "5520eb0d994a46d6a5e940c10a9c9b909e86fc6f5e59a17475b060d5d6b7d67c",
+          "text": "# Fleet prioritization model card\n\nResearch prototype, not certified maintenance guidance. P1 selected using development mean NDCG at all four capacities (highest among five candidates); no official metrics used in selection. P4 is an alternative tier-first ranking, not the default. P1 does not guarantee tier-first ordering; review all urgent flags separately even when capacity is exhausted. Tiers use point RUL or R2 score >=50 at 10/25/50 cycles, then persistent anomaly, lower bound <=50 or health <40. These thresholds and P4 weights are heuristic. Scores are not probabilities. Capacity is a count of review candidates, not a scheduling optimizer.\n\nDevelopment: 80 engines, five retrospective ordinal observation scenarios, 400 observations. Scenarios are not simultaneous real fleets; engines recur across scenarios and underlying training folds overlap. Critical label actual RUL <=25. Only scenario five contains critical events (67); recall undefined in other scenarios. Precision averages include zero-event scenarios. NDCG relevance 1/(1+actual RUL), rank correlation positive means earlier rank for lower RUL. Capacity rounded up. Official benchmark uses saved R2 predictions from 100 engines, previously evaluated; not independent prospective validation. No actual RUL used for ranking. No live model execution in packaging environment. Existing scaler compatibility warning remains.\n",
+          "source": "docs/fleet_prioritization_model_card.md",
+          "start_line": 1,
+          "end_line": 5,
+          "distance": 0.4508693218231201
+        }
+      ]
+    },
+    {
+      "question": "How are predicted RUL conditioned residual intervals calibrated?",
+      "expected_source": "docs/uncertainty_model_card.md",
+      "rank": 1,
+      "hits": [
+        {
+          "id": "5c1fbd0cec14f7162b37532ccf8aeccc8d02d8b556bf745e76f02f6cdbdd7a73",
+          "text": "# Uncertainty model card\n\n## Empirical RUL uncertainty (U2)\n\nSelected predicted-RUL-conditioned symmetric residual intervals using 400 out-of-fold observations from 80 development engines. Default target 90%; 80% and 95% supported. Margins change at 50 and 100 cycles. Lower bounds clipped at zero; upper bounds uncapped. Development 90% coverage 90%, mean width 88.33 cycles; critical coverage 94.03% (63/67), width 15.11 cycles. All-points engine coverage 68.75%. Official benchmark evaluated after selection, without tuning.\n\n```text\n Target_Coverage  Coverage      Width    Winkler  Lower_Miss  Upper_Miss\n            0.80      0.86  51.773617  60.481922        0.09        0.05\n            0.90      0.92  72.295049  76.309230        0.04        0.04\n            0.95      0.99 109.927298 110.407838        0.01        0.00\n```\n\nThese are empirical conformal-inspired intervals, not formal split-conformal guarantees. Models were selected on development data and refitted on all training engines; repeated engine observations are dependent. The official benchmark was previously evaluated for point prediction. No independent calibration cohort exists. Lower misses mean actual RUL below the lower bound; intervals are not safety guarantees or failure probabilities.\n\nInterface: `UncertaintyInferenceEngine().predict_latest(raw_df, coverage=.9)`. Output adds Target_Coverage, RUL_Lower, RUL_Uppe",
+          "source": "docs/uncertainty_model_card.md",
+          "start_line": 1,
+          "end_line": 16,
+          "distance": 0.2270193099975586
+        },
+        {
+          "id": "199f461c493c2a29768c0ad2f9f6847f97d255f61ce6dec7ccef64b0d67681a7",
+          "text": "er bound; intervals are not safety guarantees or failure probabilities.\n\nInterface: `UncertaintyInferenceEngine().predict_latest(raw_df, coverage=.9)`. Output adds Target_Coverage, RUL_Lower, RUL_Upper, Interval_Width. Intended for research demonstrations only.\n",
+          "start_line": 14,
+          "end_line": 16,
+          "source": "docs/uncertainty_model_card.md",
+          "distance": 0.3004496097564697
+        },
+        {
+          "id": "06bdcd6c0df233faa8a00d00d818300fa45501f2f10987726e9cb729040bbeff",
+          "text": "# Explainability model card\n\n## Intended use\n\nResearch and portfolio interpretation of FD001 RUL predictions. Not certified maintenance guidance or fault diagnosis.\n\n## Method\n\nTreeSHAP, SHAP 0.48.0, tree-path-dependent reference, raw XGBoost output, 76 engineered features. Baseline plus signed feature contributions reconstructs raw RUL; clipping adjustment reconciles to [0,175]. Group contributions sum by sensor ID, retaining engine age separately. Hybrid output = 0.55 \u00d7 (baseline + feature contributions + clipping adjustment) + 0.45 \u00d7 LSTM output.\n\n## Interface\n\n`ShapEngine.explain(history, latest=True, batch_size=128)` returns summary, engineered features and contributions. Supply contiguous raw engine histories starting at cycle 1. `aggregate_sensors(values)` and `global_importance(values)` provide grouped and global results. `reconcile(summary, values, hybrid)` returns reconciliation and weighted contributions.\n\n## Verification\n\nThree dedicated tests passed; full local suite 1088 passed. Saved stage maximum raw reconstruction error 0.0005922 cycles; hybrid maximum 0.00004284 cycles. These measure arithmetic fidelity, not RUL prediction accuracy.\n\n## Constraints\n\nRequires trusted local trained artifacts and matching preprocessing. Explanations describe model behaviour; no physical causal claims, no LSTM sensor attributions, no calibrated uncertainty. Global rankings use tra",
+          "start_line": 1,
+          "source": "docs/explainability_model_card.md",
+          "end_line": 21,
+          "distance": 0.30584776401519775
+        },
+        {
+          "id": "6c8e5fea6fa7a05494255bc08032796ca1b9a80600eeea6b087820d77857c330",
+          "text": "# Health scoring model card\n\nDefault H6: min(R, 0.5 R + 0.3 A + 0.2 U), where R and U are point RUL and 90% lower bound divided by 175 and multiplied by 100; A is threshold-relative anomaly health. Categories use 20-point bins. Use `HealthInferenceEngine().predict_latest(history)`. The score is an experimental index, not physical health, failure probability or certified maintenance advice. RUL and its lower bound are dependent; anomaly penalties can be weak and the intervals lack formal coverage guarantees.\n",
+          "end_line": 3,
+          "start_line": 1,
+          "source": "docs/health_scoring_model_card.md",
+          "distance": 0.31154394149780273
+        },
+        {
+          "id": "9f4a0941508206c790dea3f826f918f5d7534f8436bac917c08bd5d930396011",
+          "text": "# Copilot engineering knowledge\n\nThe FD001 unified intelligence engine uses a 55% XGBoost and 45% LSTM hybrid RUL estimate in cycles. U2 empirical intervals target 90% coverage by default, without formal guarantees. H6 is the health configuration, R2 is the heuristic multi-horizon risk method, and P1 ranks by conservative lower RUL bound. Risk scores are not probabilities. Fleet rank is relative to the supplied fleet, not an optimized maintenance schedule.\n\nSHAP attributes XGBoost model output to features, not physical failure causes. The hybrid explanation includes weighted LSTM output, not LSTM feature attribution. The system is a research prototype, not certified aviation maintenance guidance. No calendar failure date can be inferred from cycle predictions alone.\n\nLive engine values must come from the intelligence tools. Saved fleet reports are benchmark snapshots, not live telemetry. Do not infer missing facts or interpret uncertainty bounds as guarantees.\n",
+          "start_line": 1,
+          "source": "docs/copilot_knowledge.md",
+          "end_line": 7,
+          "distance": 0.33876121044158936
+        }
+      ]
+    },
+    {
+      "question": "Which refinement trial and tree count are used by XGBoost?",
+      "expected_source": "docs/xgboost_model_card.md",
+      "rank": 1,
+      "hits": [
+        {
+          "id": "ec97d19e7e7edd83e7f7c2ee125e1e917eda31d4ef2a2941e8b07d93e206b0d7",
+          "text": "# Model card: FD001 XGBoost v1.0.0\n\n**Status:** trained and locally verified research prototype. Not certified for aviation maintenance or safety-critical decisions.\n\n| Property | Value |\n|---|---|\n| Selected configuration | Refinement trial 31 / B2_W0 |\n| Feature configuration | F5, 76 features |\n| Training engines / rows | 100 / 20,631 |\n| Target | RUL capped at 175 cycles |\n| Prediction bounds | 0\u2013175 cycles |\n| Trees | 1,235 |\n| Weighting | W0 (unweighted) |\n| Runtime | XGBoost 2.1.4, CPU |\n\nExact hyperparameters are in `configs/xgboost_final.yaml`. Inputs are the 26 canonical FD001 columns with contiguous observed engine histories starting at cycle 1. The model uses causal features, including initial sensor deviation. The output is estimated RUL in cycles, not a calibrated probability of failure.\n\n## Development performance\n80 engines, 400 retrospective evaluation points: RMSE 32.3565, MAE 20.7661, mean NASA score 1831.9123, critical RMSE 5.4805 and critical MAE 3.9624 cycles. These are selection-stage cross-validation results, not performance of the final refit on an independent test set. Critical late prediction rate was 71.64%; overprediction near failure remains a concern.\n\n## Local verification\nSeven reproduction comparisons matched exactly. Recorded median end-to-end latency was 85.32 ms for a 100-cycle single-engine history and 225.63 ms for ten engines with 100 cyc",
+          "end_line": 22,
+          "source": "docs/xgboost_model_card.md",
+          "start_line": 1,
+          "distance": 0.2939629554748535
+        },
+        {
+          "id": "e319f7c593ac78a695fc670a99cd0f1b44333fc1cfebbfe322419aa2c569048c",
+          "text": "# Phase 2 final report\n\n## Methodology\n\nFD001 simulated turbofan data: 100 training engines, 20,631 observations; 100 test engines, 13,096 observations. Statistical and linear baselines preceded XGBoost. Engine-level CV used 80 development engines and 400 retrospective cutoff points; inner engine splits controlled early stopping. Target caps, causal features, Optuna refinement and degradation weighting were compared. F5 cap175 trial31 with no weighting was selected; final XGBoost refit used 1235 trees. See [XGBoost development](xgboost_development.md).\n\nLSTM experiments compared 18 configurations across sequence lengths, architecture and feature modes. S75 selected for balanced performance; final refit used median 10 epochs. See [LSTM development](lstm_development.md). Static and adaptive fusion were explored on aligned development predictions; frozen 55:45 static fusion selected for simplicity and balanced accuracy. Both final models trained on all 100 training engines before official test evaluation.\n\n## Official test results\n\n| Model | RMSE | MAE | R\u00b2 | NASA score | Critical RMSE (RUL \u2264 25) |\n|---|---:|---:|---:|---:|---:|\n| XGBoost | 19.612500 | 13.722557 | 0.777256 | 1788.386830 | 5.924667 |\n| LSTM | 21.068561 | 14.759810 | 0.742954 | 3437.655615 | 4.697820 |\n| Hybrid | 18.572968 | 12.639610 | 0.800243 | 1420.194715 | 4.897013 |\n\nHybrid RMSE is 5.30% lower than XGBoost and",
+          "end_line": 17,
+          "source": "docs/phase2_final_report.md",
+          "start_line": 1,
+          "distance": 0.3480529189109802
+        },
+        {
+          "id": "1117bd4c35de7f80507382138009b91891a4347b03ed491f8fe5c65f798f016d",
+          "text": "# Hybrid model card\n\nFrozen static fusion: 0.55 \u00d7 XGBoost + 0.45 \u00d7 LSTM. XGBoost uses F5, cap 175, refinement trial 31, unweighted training and 1235 trees; LSTM uses S75. Both predictions are clipped to [0,175]. Selection used development CV only: 211 candidate rows including repeated endpoints and standalone models. The selected balance is not the minimum of every metric. Development RMSE 31.521083, MAE 20.017462, critical RMSE 3.950319.\n\n## Official test\n\n| Model | RMSE | MAE | R\u00b2 | NASA score | Critical RMSE (RUL \u2264 25) |\n|---|---:|---:|---:|---:|---:|\n| XGBoost | 19.612500 | 13.722557 | 0.777256 | 1788.386830 | 5.924667 |\n| LSTM | 21.068561 | 14.759810 | 0.742954 | 3437.655615 | 4.697820 |\n| Hybrid | 18.572968 | 12.639610 | 0.800243 | 1420.194715 | 4.897013 |\n\n```python\nfrom src.models.hybrid_inference import HybridInferenceEngine\nfrom src.preprocessing.data_loader import load_dataset\n\nengine = HybridInferenceEngine()\nhistory = load_dataset(\"FD001\", \"test\")\nprint(engine.predict_latest(history))\n```\n\nRequires trusted local final model artifacts under `models/FD001/final_xgboost/` and `models/FD001/final_lstm/`, and `configs/hybrid_final.yaml`. Artifacts are not included in Git; a fresh clone alone cannot run inference. Use complete observed histories starting at cycle 1 with the original raw schema. `predict` returns historical predictions; `predict_latest` returns one row pe",
+          "start_line": 1,
+          "end_line": 22,
+          "source": "docs/hybrid_model_card.md",
+          "distance": 0.35781800746917725
+        },
+        {
+          "id": "06bdcd6c0df233faa8a00d00d818300fa45501f2f10987726e9cb729040bbeff",
+          "text": "# Explainability model card\n\n## Intended use\n\nResearch and portfolio interpretation of FD001 RUL predictions. Not certified maintenance guidance or fault diagnosis.\n\n## Method\n\nTreeSHAP, SHAP 0.48.0, tree-path-dependent reference, raw XGBoost output, 76 engineered features. Baseline plus signed feature contributions reconstructs raw RUL; clipping adjustment reconciles to [0,175]. Group contributions sum by sensor ID, retaining engine age separately. Hybrid output = 0.55 \u00d7 (baseline + feature contributions + clipping adjustment) + 0.45 \u00d7 LSTM output.\n\n## Interface\n\n`ShapEngine.explain(history, latest=True, batch_size=128)` returns summary, engineered features and contributions. Supply contiguous raw engine histories starting at cycle 1. `aggregate_sensors(values)` and `global_importance(values)` provide grouped and global results. `reconcile(summary, values, hybrid)` returns reconciliation and weighted contributions.\n\n## Verification\n\nThree dedicated tests passed; full local suite 1088 passed. Saved stage maximum raw reconstruction error 0.0005922 cycles; hybrid maximum 0.00004284 cycles. These measure arithmetic fidelity, not RUL prediction accuracy.\n\n## Constraints\n\nRequires trusted local trained artifacts and matching preprocessing. Explanations describe model behaviour; no physical causal claims, no LSTM sensor attributions, no calibrated uncertainty. Global rankings use tra",
+          "start_line": 1,
+          "source": "docs/explainability_model_card.md",
+          "end_line": 21,
+          "distance": 0.37461501359939575
+        },
+        {
+          "id": "9f4a0941508206c790dea3f826f918f5d7534f8436bac917c08bd5d930396011",
+          "text": "# Copilot engineering knowledge\n\nThe FD001 unified intelligence engine uses a 55% XGBoost and 45% LSTM hybrid RUL estimate in cycles. U2 empirical intervals target 90% coverage by default, without formal guarantees. H6 is the health configuration, R2 is the heuristic multi-horizon risk method, and P1 ranks by conservative lower RUL bound. Risk scores are not probabilities. Fleet rank is relative to the supplied fleet, not an optimized maintenance schedule.\n\nSHAP attributes XGBoost model output to features, not physical failure causes. The hybrid explanation includes weighted LSTM output, not LSTM feature attribution. The system is a research prototype, not certified aviation maintenance guidance. No calendar failure date can be inferred from cycle predictions alone.\n\nLive engine values must come from the intelligence tools. Saved fleet reports are benchmark snapshots, not live telemetry. Do not infer missing facts or interpret uncertainty bounds as guarantees.\n",
+          "start_line": 1,
+          "end_line": 7,
+          "source": "docs/copilot_knowledge.md",
+          "distance": 0.3878030776977539
+        }
+      ]
+    }
+  ]
+}
