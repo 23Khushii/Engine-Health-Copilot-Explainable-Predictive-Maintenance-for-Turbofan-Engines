@@ -1,0 +1,71 @@
+{
+  "passed": 13,
+  "total": 13,
+  "scenarios": [
+    {
+      "name": "liveness",
+      "passed": true,
+      "seconds": 0.03669649997027591
+    },
+    {
+      "name": "model configuration",
+      "passed": true,
+      "seconds": 0.5704654000001028
+    },
+    {
+      "name": "fleet",
+      "passed": true,
+      "seconds": 13.796779200027231
+    },
+    {
+      "name": "fleet summary",
+      "passed": true,
+      "seconds": 0.02296780003234744
+    },
+    {
+      "name": "priorities",
+      "passed": true,
+      "seconds": 0.028131500002928078
+    },
+    {
+      "name": "engine assessment",
+      "passed": true,
+      "seconds": 0.4558240000042133
+    },
+    {
+      "name": "engine history",
+      "passed": true,
+      "seconds": 0.6406230000429787
+    },
+    {
+      "name": "SHAP explanation",
+      "passed": true,
+      "seconds": 6.023079000005964
+    },
+    {
+      "name": "chat",
+      "passed": true,
+      "seconds": 0.20873880002181977
+    },
+    {
+      "name": "follow-up",
+      "passed": true,
+      "seconds": 0.18357969995122403
+    },
+    {
+      "name": "reset",
+      "passed": true,
+      "seconds": 0.003152000019326806
+    },
+    {
+      "name": "reset clarification",
+      "passed": true,
+      "seconds": 0.002376899996306747
+    },
+    {
+      "name": "knowledge retrieval",
+      "passed": true,
+      "seconds": 1.8169133000192232
+    }
+  ]
+}
