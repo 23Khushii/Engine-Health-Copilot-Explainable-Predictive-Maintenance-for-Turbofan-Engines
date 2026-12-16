@@ -1,5 +1,6 @@
 """Bounded session context and extractive evidence, without trusting generated claims."""
 import re
+import os
 from collections import deque
 from .assistant import route, LIMITATION
 
@@ -28,17 +29,21 @@ class Session:
         def reject(status,message): return dict(intent='clarify',facts={},sources=[],narrative=message,status=status,limitation=LIMITATION)
         if not isinstance(question,str) or not question.strip() or len(question)>1000: return reject('clarify','Enter a question of 1–1000 characters.')
         if BLOCK.search(question): return reject('blocked','Request rejected by research Copilot input policy.')
-        resolved=question
-        if FOLLOW.search(question):
+        from .conversation_v2 import normalize, smalltalk, knowledge, select_with_qwen
+        greeting=smalltalk(question)
+        if greeting is not None:
+            out=dict(intent='greeting',facts={},sources=[],narrative=greeting,status='ok',limitation=LIMITATION)
+            self.turns.append((question,question,'ok'))
+            return out
+        resolved=normalize(question)
+        if FOLLOW.search(resolved):
             if len(self.focus)!=1: return reject('clarify','Specify which engine you mean.')
-            resolved=FOLLOW.sub(f'engine {self.focus[0]}',question)
+            resolved=FOLLOW.sub(f'engine {self.focus[0]}',resolved)
         try: intent,ids,_=route(resolved)
         except ValueError as e: return reject('clarify',str(e))
         if intent=='knowledge' and self.strict_knowledge:
-            from .grounding import grounded
-            hits=self.copilot.retriever.search(resolved,k=3)
-            sources=[{k:h[k] for k in ('id','source','start_line','end_line','text')} for h in hits]
-            status,narrative=grounded(resolved,sources)
+            selector=select_with_qwen if os.getenv('AERON_LLM_EVIDENCE')=='1' else None
+            status,narrative,sources=knowledge(resolved,self.copilot.retriever,selector)
             out=dict(intent=intent,facts={},sources=sources,narrative=narrative,status=status,limitation=LIMITATION)
             self.turns.append((question,resolved,status))
             return out

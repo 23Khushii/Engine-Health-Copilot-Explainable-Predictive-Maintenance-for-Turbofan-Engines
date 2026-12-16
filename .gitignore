@@ -138,3 +138,16 @@ coverage.xml
 /phase5_batch4_inputs.zip
 
 /phase5_batch4.zip
+
+/phase6_batch1_inputs.zip
+
+/phase6_react_foundation.zip
+
+/phase6_batch3_inputs.zip
+
+/phase6_sensor_maintenance.zip
+
+/phase6_copilot_v2.zip
+
+/frontend/node_modules/
+/frontend/dist/

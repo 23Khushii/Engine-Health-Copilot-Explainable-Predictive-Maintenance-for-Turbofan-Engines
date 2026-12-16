@@ -64,6 +64,10 @@ def create_app(service=None):
         rows = svc.engine_history(engine_id)
         return {'engine_id': engine_id, 'observations': len(rows), 'history': rows}
 
+    @api.get('/api/v1/engines/{engine_id}/sensors', tags=['Engines'])
+    def sensors(engine_id: EngineID) -> dict[str, Any]:
+        return svc.sensor_history(engine_id)
+
     @api.get('/api/v1/engines/{engine_id}/explain', tags=['Engines'])
     def explain(engine_id: EngineID) -> dict[str, Any]:
         return svc.explain(engine_id)

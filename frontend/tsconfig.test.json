@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "outDir": ".test-build",
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/fleet.ts",
+    "src/engine.ts",
+    "src/sensors.ts",
+    "src/maintenance.ts",
+    "src/copilot.ts"
+  ]
+}

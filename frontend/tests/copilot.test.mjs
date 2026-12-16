@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {parseChat,appendTurn,exportConversation} from '../.test-build/copilot.js';
+const sid='12345678-1234-4234-8234-123456789abc';
+const fixture=()=>({session_id:sid,response:{intent:'engine',status:'ok',narrative:'Engine 81',limitation:'Research only',sources:[],facts:{engines:[{engine_id:81,cycle:213,Ensemble_RUL:4,RUL_Lower:0,RUL_Upper:11.54,Health_Index:2.29,Health_Status:'Critical',Persistent_Alert:true,Risk_10:88,Risk_25:100,Risk_50:100}]}}});
+test('valid engine envelope',()=>assert.equal(parseChat(fixture(),null).response.facts.engines[0].engine_id,81));
+test('session mismatch',()=>assert.throws(()=>parseChat(fixture(),'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa')));
+for(const [key,value] of [['Ensemble_RUL',NaN],['RUL_Lower',5],['Risk_10',101],['Risk_25',4],['Persistent_Alert','true'],['engine_id',0]])test(`reject ${key}`,()=>{const f=fixture();f.response.facts.engines[0][key]=value;assert.throws(()=>parseChat(f,null))});
+test('evidence requires source',()=>{const f=fixture();f.response.status='evidence_only';assert.throws(()=>parseChat(f,null))});
+test('citation bounds',()=>{const f=fixture();Object.assign(f.response,{intent:'knowledge',status:'evidence_only',narrative:'Test [2]',facts:{},sources:[{id:'a',source:'docs/a.md',start_line:1,end_line:1,text:'Text'}]});assert.throws(()=>parseChat(f,null))});
+test('greeting',()=>{const f=fixture();Object.assign(f.response,{intent:'greeting',facts:{},narrative:'Hello'});assert.equal(parseChat(f,null).response.intent,'greeting')});
+test('bounded export',()=>{let turns=[];for(let i=0;i<55;i++)turns=appendTurn(turns,{question:String(i),response:fixture().response});assert.equal(turns.length,50);const x=JSON.parse(exportConversation(turns));assert.equal(x.turns[0].question,'5');assert.equal(x.session_id,undefined)});

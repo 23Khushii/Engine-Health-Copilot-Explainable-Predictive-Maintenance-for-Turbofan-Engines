@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.test-build/
+.env.local
+
+/phase6_engine_explorer.zip

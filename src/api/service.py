@@ -68,6 +68,12 @@ class EngineService:
             self._check_engine(engine_id)
             return records(self.intelligence.get_engine_history(self.history, engine_id))
 
+    def sensor_history(self, engine_id):
+        from .sensors import sensor_history
+        with self.lock:
+            self._check_engine(engine_id)
+            return sensor_history(self.history, engine_id)
+
     def explain(self, engine_id):
         with self.lock:
             self._check_engine(engine_id)

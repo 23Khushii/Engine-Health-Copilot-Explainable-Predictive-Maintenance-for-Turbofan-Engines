@@ -14,7 +14,7 @@ def engine_table(rows):
 def render_response(st,r,key):
     status=r['status'];f=r['facts'];intent=r['intent']
     if status=='ok':
-        st.caption('Computed facts · deterministic intelligence tools')
+        st.caption('Welcome / conversational guidance' if intent=='greeting' else 'Computed facts · deterministic intelligence tools')
         st.text(r['narrative'])
         if intent in ('engine','compare'):
             st.dataframe(engine_table(f['engines']),hide_index=True,width='stretch')

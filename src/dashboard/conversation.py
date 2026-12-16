@@ -6,7 +6,7 @@ from uuid import UUID
 from .client import DashboardError, ChatRequestError
 
 STATUSES = {'ok','clarify','blocked','unknown','evidence_only','unverified_narrative','generation_failed'}
-INTENTS = {'engine','compare','history','ranking','fleet','explain','knowledge','clarify'}
+INTENTS = {'engine','compare','history','ranking','fleet','explain','knowledge','clarify','greeting'}
 MAX_TURNS = 50
 
 
@@ -88,6 +88,8 @@ def parse_reply(payload, expected_id=None):
         require(type(f.get('engines')) is int and f['engines']>0,'invalid fleet count')
         require(numeric(f.get('mean_rul')) and f['mean_rul']>=0 and numeric(f.get('mean_health')) and 0<=f['mean_health']<=100,'invalid fleet metrics')
         require(all(type(f.get(k)) is int and 0<=f[k]<=f['engines'] for k in ('persistent_alerts','immediate_or_urgent')),'invalid fleet alerts')
+    elif intent=='greeting':
+        require(not f and not sources,'greeting must not contain model facts or evidence')
     else:
         require(False,'unexpected successful intent')
     return sid,r
