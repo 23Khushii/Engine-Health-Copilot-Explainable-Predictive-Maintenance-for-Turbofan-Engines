@@ -21,8 +21,8 @@ def summary(result):
     return result['narrative']
 
 class Session:
-    def __init__(self,copilot):
-        self.copilot=copilot; self.focus=[]; self.turns=deque(maxlen=10)
+    def __init__(self,copilot,strict_knowledge=False):
+        self.strict_knowledge=strict_knowledge; self.copilot=copilot; self.focus=[]; self.turns=deque(maxlen=10)
     def reset(self): self.focus=[]; self.turns.clear()
     def answer(self,question):
         def reject(status,message): return dict(intent='clarify',facts={},sources=[],narrative=message,status=status,limitation=LIMITATION)
@@ -34,6 +34,14 @@ class Session:
             resolved=FOLLOW.sub(f'engine {self.focus[0]}',question)
         try: intent,ids,_=route(resolved)
         except ValueError as e: return reject('clarify',str(e))
+        if intent=='knowledge' and self.strict_knowledge:
+            from .grounding import grounded
+            hits=self.copilot.retriever.search(resolved,k=3)
+            sources=[{k:h[k] for k in ('id','source','start_line','end_line','text')} for h in hits]
+            status,narrative=grounded(resolved,sources)
+            out=dict(intent=intent,facts={},sources=sources,narrative=narrative,status=status,limitation=LIMITATION)
+            self.turns.append((question,resolved,status))
+            return out
         out=self.copilot.answer(resolved)
         if out['status']=='ok':
             out['narrative']=summary(out)
