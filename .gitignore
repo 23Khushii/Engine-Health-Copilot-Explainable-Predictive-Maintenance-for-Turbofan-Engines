@@ -84,3 +84,11 @@ coverage.xml
 /health_scoring_final_batch.zip
 
 /health_scoring_complete.zip
+
+/failure_risk_batch.zip
+
+/failure_risk_inputs.zip
+
+/failure_risk_final_batch.zip
+
+/failure_risk_complete.zip

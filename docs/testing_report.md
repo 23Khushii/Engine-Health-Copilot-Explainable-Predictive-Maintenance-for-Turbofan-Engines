@@ -70,3 +70,6 @@ User regression: 1094 passed, 33 existing warnings, 63.69 s. Saved interval audi
 ## Health scoring
 
 Initial local regression: 1,106 passed, 33 existing warnings. Refined scoring tests: 14 passed in isolated execution; full local regression pending (expected 1,112).
+
+## Failure risk
+Initial local regression: 1118 passed, 33 existing warnings, 60.54 s. Final regression pending.
