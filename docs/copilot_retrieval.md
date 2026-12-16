@@ -1,0 +1,5 @@
+# Copilot semantic retrieval
+
+The initial index uses Nomic Embed Text (768 dimensions), task prefixes, cosine distance and persistent Chroma collections keyed by the chunk content and model tag. Rebuild the index if the embedding model behind the tag changes. The local `.copilot_index` directory is disposable and must not be committed. Retrieved chunks carry source and line provenance. Distances are not confidence probabilities. The nine development queries measure source-level hit rates and reciprocal rank, not answer correctness or independent generalization. Relevant alternative sources may exist. No live Ollama or Chroma integration has been verified in the build environment.
+
+Original LLM benchmark: Qwen3 8B 48/60, Llama 3.2 3B 32/60, Qwen3 4B 0/60 (echoed input instead of answer schema). Qwen3 8B is provisional. The revised client uses an explicit answer schema and a larger generation budget; compare in a separate output directory, preserving original results. No numerical prediction models changed.

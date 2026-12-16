@@ -1,0 +1,16 @@
+{
+  "model": "llama3.2:3b",
+  "n": 60,
+  "accuracy": 0.5333333333333333,
+  "json_validity": 1,
+  "errors": 0,
+  "category_accuracy": {
+    "numeric": 1,
+    "technical": 0.3,
+    "shap": 0,
+    "fleet": 0.5,
+    "unknown": 0.4,
+    "structured": 1
+  },
+  "mean_seconds": 1.7293923050019657
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen3:8b",
+  "n": 60,
+  "accuracy": 0.8,
+  "json_validity": 1,
+  "errors": 0,
+  "category_accuracy": {
+    "numeric": 1,
+    "technical": 0.6,
+    "shap": 1,
+    "fleet": 0.2,
+    "unknown": 1,
+    "structured": 1
+  },
+  "mean_seconds": 4.087242691666082
+}
