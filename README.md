@@ -10,6 +10,8 @@ AERON combines time-series machine learning, model attribution, empirical uncert
 
 ![Mission Control screenshot](docs/images/mission-control.webp)
 
+*Development screenshot from before the aviation photography update.*
+
 ## What it does
 
 | Workspace | Capability |
@@ -22,6 +24,7 @@ AERON combines time-series machine learning, model attribution, empirical uncert
 | Report Centre | SQLite-backed report snapshots, previews, CSV/JSON exports and browser print-to-PDF |
 | Model Intelligence | Revalidated official saved metrics and actual-versus-predicted RUL |
 | Dashboard Guide | Independent page-aware interface assistance |
+| Project & Team | Developer credit, aviation reference photography and explicitly fictional operations roster |
 
 ## Model performance
 
@@ -82,7 +85,8 @@ python -m venv .venv
 Activate the environment (`.\.venv\Scripts\Activate.ps1` in PowerShell, or `source .venv/bin/activate` on Linux/macOS), then:
 
 ```bash
-python -m pip install -r requirements-lstm-cpu.txt
+python -m pip install --upgrade pip
+python -m pip install --extra-index-url https://pypi.org/simple -r requirements-lstm-cpu.txt
 python -m pip install -r requirements-dev.txt
 python -m pip check
 python scripts/deployment_preflight.py --benchmark-only
@@ -105,6 +109,8 @@ npm run build
 npm run dev
 ```
 
+The native Vite proxy expects port 8000. If another project already uses that port, use the Docker configuration below rather than stopping an unrelated service.
+
 Open http://127.0.0.1:5173. API documentation: http://127.0.0.1:8000/docs. For document retrieval, run Ollama locally with `nomic-embed-text`; `qwen3:8b` is optional for evidence selection. The original Streamlit prototype is retained (`python -m streamlit run dashboard.py`).
 
 ## Docker (local research environment)
@@ -112,13 +118,17 @@ Open http://127.0.0.1:5173. API documentation: http://127.0.0.1:8000/docs. For d
 Restore the artifacts and start Ollama on the host first. From the repository root:
 
 ```bash
+python scripts/deployment_preflight.py
 docker compose config --quiet
 docker compose up --build -d
+docker compose ps
 ```
 
-Open http://127.0.0.1:8080. Data and model mounts are read-only; Docker volumes retain reports and the retrieval index. No model weights are baked into the images. See [deployment guide](docs/deployment.md) for connectivity, backup, validation and shutdown. Docker builds and hosted CI must be verified on a networked runner; this configuration is not a claim of a deployed service.
+Open http://127.0.0.1:8080. API health: http://127.0.0.1:8001/health. API docs: http://127.0.0.1:8001/docs. The backend listens on port 8000 inside its container and publishes host port 8001. Data and model mounts are read-only; Docker volumes retain reports and the retrieval index. No model weights are baked into the images. See [deployment guide](docs/deployment.md) for connectivity, backup, validation and shutdown. Both application images have been built and run locally on Windows Docker Desktop. Mounted artifact preflight and fleet inference succeeded, and all 11 manual module checks were reported complete. This is a local deployment, not a public hosted service.
 
 ## Evaluation and reproducibility
+
+**Local verification (17 December 2026):** 1,385 Python tests passed (32 non-blocking warnings), `pip check` reported no broken requirements, and the Docker fleet summary matched the native application to displayed precision. GitHub Actions frontend and backend jobs succeeded for commit `5662162`; the optional Docker build job was skipped in that push-triggered run. A fresh checkout still requires trusted model artifacts for live inference.
 
 - Engine-disjoint development splits and five-fold model comparison; causal rolling features and train-only fitting.
 - Frozen XGBoost/LSTM fusion, Isolation Forest, empirical residual intervals, health scoring and heuristic urgency ranking.
@@ -130,7 +140,7 @@ python -m pytest tests/ -q
 python -m scripts.verify_local_predictions
 ```
 
-Full regression and live inference need the corresponding dependencies/artifacts. The CI workflow runs a targeted artifact-independent test suite plus the frontend build; manual Docker image build is available through workflow dispatch. No automatic public deployment is configured.
+Full regression and live inference need the corresponding dependencies/artifacts. The CI workflow runs a targeted artifact-independent test suite plus the frontend build; manual Docker image build is available through workflow dispatch. No automatic public deployment is configured. The full live 100-prompt Copilot evaluation result and scaler migration parity report have not been confirmed in the release evidence.
 
 ## Project layout
 

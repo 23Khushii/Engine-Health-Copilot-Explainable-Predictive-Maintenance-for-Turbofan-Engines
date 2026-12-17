@@ -1,10 +1,10 @@
 # Portfolio presentation and outreach preparation
 
-## Suggested 2–3 minute demo (record locally after acceptance tests)
+## Suggested 2–3 minute demo (record the Docker UI on port 8080)
 
 | Time | Screen | Narration |
 | --- | --- | --- |
-| 0:00–0:20 | Mission Control | AERON explores predictive maintenance on 100 simulated FD001 test engines. This is a research prototype. |
+| 0:00–0:20 | Mission Control | AERON explores predictive maintenance on 100 simulated FD001 test engines. Show the aviation reference photograph and developer credit. This is a research prototype. |
 | 0:20–0:45 | Engine Explorer TF-081 | Show predicted RUL 4.00 cycles, empirical interval and health indicators; load SHAP and clarify it explains model attribution rather than physical cause. |
 | 0:45–1:05 | Sensor Monitoring | Select a channel, inspect a recorded trend and replay observed cycles. |
 | 1:05–1:25 | Maintenance Planning | Change review capacity and inspect unselected urgent flags. |
@@ -22,7 +22,7 @@ Capture actual current application screenshots and a clean browser recording. Hi
 - Integrated anomaly detection, empirical uncertainty, TreeSHAP attribution and capacity-based fleet review prioritization into a React/FastAPI research dashboard.
 - Built a domain engineering assistant with deterministic numerical tools and local document retrieval, plus persistent report generation and automated tests.
 
-Only claim Docker execution, CI passing, scaler parity or deployment after actual verification. Avoid saying 80% prediction accuracy (R² is not accuracy), 65% failure probability, or that this is an operational aviation product.
+Local Docker execution and earlier hosted CI success are verified. Claim full scaler parity, live Copilot evaluation results or public deployment only after evidence is available. Avoid saying 80% prediction accuracy (R² is not accuracy), 65% failure probability, or that this is an operational aviation product.
 
 ## Recruiter email draft
 

@@ -26,7 +26,7 @@ flowchart LR
 - Dashboard Guide is independent, page-aware curated help with no prediction or mutation tools.
 - Reports are backend-derived snapshots with editable titles. Browser print-to-PDF is not a server-generated PDF artifact.
 - Benchmark read path recomputes metrics from saved official predictions. No fresh inference or prospective validation occurs on that page.
-- Docker packages code and dependencies; model and raw data mount read-only from host. Named volumes retain reports and vector index. Native and Docker persistence are separate.
+- Docker packages code and dependencies; model and raw data mount read-only from host. Named volumes retain reports and vector index. Native and Docker persistence are separate. Nginx publishes `127.0.0.1:8080` and proxies to `backend:8000` on the Compose network. FastAPI additionally publishes `127.0.0.1:8001` for local health checks and API inspection.
 
 ## Validation and limitations
 
