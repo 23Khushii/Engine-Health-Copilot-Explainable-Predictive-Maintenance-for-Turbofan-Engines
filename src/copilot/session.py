@@ -30,7 +30,7 @@ class Session:
         if not isinstance(question,str) or not question.strip() or len(question)>1000: return reject('clarify','Enter a question of 1–1000 characters.')
         if BLOCK.search(question): return reject('blocked','Request rejected by research Copilot input policy.')
         from .conversation_v2 import normalize, smalltalk, knowledge, select_with_qwen
-        greeting=smalltalk(question)
+        greeting=smalltalk(question, after_intro=bool(self.turns and smalltalk(self.turns[-1][0]) and not self.focus))
         if greeting is not None:
             out=dict(intent='greeting',facts={},sources=[],narrative=greeting,status='ok',limitation=LIMITATION)
             self.turns.append((question,question,'ok'))

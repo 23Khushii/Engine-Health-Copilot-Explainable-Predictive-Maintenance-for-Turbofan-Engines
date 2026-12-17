@@ -53,7 +53,7 @@ def test_health_without_artifacts():
     with TestClient(create_app()) as c:
         assert c.get('/health').json()['check'] == 'liveness'
         assert c.get('/docs').status_code == 200
-        assert len(c.get('/openapi.json').json()['paths']) == 11
+        assert len(c.get('/openapi.json').json()['paths']) == 16
         assert '/api/v1/engines/{engine_id}/sensors' in c.get('/openapi.json').json()['paths']
 
 

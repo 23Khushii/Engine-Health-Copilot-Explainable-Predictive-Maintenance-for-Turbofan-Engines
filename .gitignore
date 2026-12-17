@@ -151,3 +151,8 @@ coverage.xml
 
 /frontend/node_modules/
 /frontend/dist/
+
+/phase6_batch5_inputs.zip
+
+/.aeron/
+/phase6_report_centre.zip

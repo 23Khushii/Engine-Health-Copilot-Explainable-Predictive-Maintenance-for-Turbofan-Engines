@@ -14,7 +14,7 @@ Capacity = Annotated[int | None, Query(ge=0, le=100)]
 LIMITATION = 'FD001 simulated-data research prototype; not certified maintenance guidance.'
 
 
-def create_app(service=None):
+def create_app(service=None, report_store=None):
     api = FastAPI(title='Engine Health Copilot', version='0.1.0',
                   description=LIMITATION + ' Predictions use fixed observed test histories, not live telemetry. Risk scores are not probabilities.')
     api.state.service = service if service is not None else EngineService()
@@ -42,6 +42,11 @@ def create_app(service=None):
     @api.get('/api/v1/models', tags=['System'])
     def models() -> dict[str, Any]:
         return svc.model_info()
+
+    @api.get('/api/v1/benchmark', tags=['System'])
+    def benchmark():
+        from .benchmark import benchmark_data
+        return benchmark_data()
 
     @api.get('/api/v1/fleet', response_model=FleetReport, tags=['Fleet'])
     def fleet(capacity: Capacity = None):
@@ -80,6 +85,8 @@ def create_app(service=None):
     def reset(body: ResetRequest):
         return svc.reset(body.session_id)
 
+    from .reports import ReportStore, report_router
+    api.include_router(report_router(svc, report_store if report_store is not None else ReportStore()))
     return api
 
 

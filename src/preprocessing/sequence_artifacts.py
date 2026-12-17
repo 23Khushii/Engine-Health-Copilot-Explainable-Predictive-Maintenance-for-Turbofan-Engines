@@ -11,6 +11,11 @@ def save_pipeline(pipeline, path):
     joblib.dump(pipeline, tmp); tmp.replace(path)
 
 def load_pipeline(path):
+    path = Path(path)
+    portable = path.with_suffix('.json')
+    if portable.exists():
+        from .portable_sequence import load_portable
+        return load_portable(portable, path)
     pipeline = joblib.load(path)  # trusted local artifacts only
     if not isinstance(pipeline, SequencePipeline) or pipeline.scaler is None:
         raise ValueError('Invalid pipeline artifact')

@@ -12,6 +12,9 @@
     "src/engine.ts",
     "src/sensors.ts",
     "src/maintenance.ts",
-    "src/copilot.ts"
+    "src/copilot.ts",
+    "src/reports.ts",
+    "src/guide.ts",
+    "src/benchmark.ts"
   ]
 }

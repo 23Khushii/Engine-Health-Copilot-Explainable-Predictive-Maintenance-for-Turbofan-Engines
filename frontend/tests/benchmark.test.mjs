@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {models,scopes,compute,parseBenchmark,scoped} from '../.test-build/benchmark.js';
+const fixture=()=>{const predictions=Array.from({length:100},(_,i)=>({engine_id:i+1,cycle:50,Actual_RUL:i+1,XGBoost_RUL:i+3,LSTM_RUL:i,Ensemble_RUL:i+1.65}));return {dataset:'FD001',research_only:true,evaluation:'saved',predictions,metrics:models.flatMap(m=>scopes.map(s=>compute(predictions,m,s)))}};
+test('benchmark recomputes all nine metrics',()=>assert.equal(parseBenchmark(fixture()).metrics.length,9));
+test('scope filtering uses actual RUL',()=>assert.equal(scoped(fixture().predictions,'RUL<=25').length,25));
+for(const [name,change] of [['duplicate',b=>b.predictions[0].engine_id=2],['missing endpoint',b=>b.predictions.pop()],['hybrid mismatch',b=>b.predictions[0].Ensemble_RUL=50],['metric mismatch',b=>b.metrics[0].RMSE+=1],['missing metric',b=>b.metrics.pop()],['nonfinite',b=>b.predictions[0].Actual_RUL=NaN],['metadata',b=>b.research_only=false]])test('reject '+name,()=>{const b=fixture();change(b);assert.throws(()=>parseBenchmark(b))});

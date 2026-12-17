@@ -26,10 +26,14 @@ def normalize(question):
     return re.sub(r'\bTF[- ]?(\d{1,6})\b', lambda m: f'engine {int(m[1])}', question, flags=re.I)
 
 
-def smalltalk(question):
+def smalltalk(question, after_intro=False):
     q = question.strip().lower().rstrip('!.?').strip()
     if q in {'hello','hi','hey','hi there','hello there','good morning','good afternoon','good evening','what can you do','help','who are you'}:
         return WELCOME
+    if q in {'is this copilot helpful','is this helpful','is the copilot helpful','are you helpful','why should i use this copilot','what is the purpose of this copilot'} or (after_intro and q in {'is it helpful','is it useful','how is it useful'}):
+        return ('I can help you review simulated FD001 engine conditions, compare assets, explain model predictions, '
+                'and prioritize further investigation. This helps you interpret the results, but does not replace '
+                'engineering judgment or certified aviation maintenance procedures.')
     if q in {'thanks','thank you','thank you very much','thanks a lot'}:
         return 'You’re welcome. Ask me about another engine or a model method whenever you need.'
     return None
@@ -71,6 +75,10 @@ def knowledge(question, retriever, selector=None):
         if source is None: return 'unknown',UNKNOWN,[]
         # Return a complete anchored paragraph instead of introducing new claims.
         answer=next(p.strip() for p in source['text'].splitlines() if anchor in p)
+    if t[1]=='uncertainty' and 'Selected predicted-RUL-conditioned symmetric residual intervals' in source['text'] and '400 out-of-fold observations from 80 development engines' in source['text'] and 'Margins change at 50 and 100 cycles' in source['text'] and 'Lower bounds clipped at zero' in source['text'] and 'Default target 90%' in source['text']:
+        answer=('The U2 method estimates uncertainty using prediction errors from 400 out-of-fold observations across 80 development engines. '
+                'It uses different margins for predicted remaining life below 50, from 50 to below 100, and at least 100 cycles. '
+                'The default target is 90% coverage; lower bounds are clipped at zero. This is an empirical interval, not a formal safety guarantee.')
     narrative=answer+' [1]'
     if selector is not None:
         candidates=supporting_sentences(source)

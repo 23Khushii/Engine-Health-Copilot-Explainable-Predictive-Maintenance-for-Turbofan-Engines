@@ -1,0 +1,12 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {parseMeta,parseList,parseDetail,reportRows,filterReports,makeDraft,reportPath,displayValue} from '../.test-build/reports.js';
+const id='d6f03a22-23c1-4eb5-ae9a-54d79b395abc';const m={id,title:'TF-038 engine report',kind:'engine',engine_id:38,capacity:null,created_at:'2026-12-16T12:00:00+00:00',dataset:'FD001',research_only:true,schema_version:'1.0',configuration:{risk:'R2'},limitations:['Research only']};
+test('metadata and detail',()=>{assert.deepEqual(parseMeta(m),m);const r=parseDetail({...m,data:{history:[{cycle:1}]}},id);assert.deepEqual(reportRows(r),[{cycle:1}])});
+for(const [key,value] of [['id','../path'],['title',''],['created_at','invalid'],['research_only',false],['engine_id',null],['capacity',5],['kind','other'],['limitations',[]]])test('reject '+key,()=>assert.throws(()=>parseMeta({...m,[key]:value})));
+test('duplicate list',()=>assert.throws(()=>parseList({reports:[m,m]})));
+test('filter report title and asset',()=>{assert.equal(filterReports([m],'TF-038','all').length,1);assert.equal(filterReports([m],'38','sensor').length,0)});
+test('draft only relevant fields',()=>{assert.deepEqual(makeDraft('fleet',38,5,''),{kind:'fleet'});assert.deepEqual(makeDraft('maintenance',38,0,' queue '),{kind:'maintenance',capacity:0,title:'queue'});assert.deepEqual(makeDraft('sensor',38,5,''),{kind:'sensor',engine_id:38})});
+test('invalid draft',()=>{assert.throws(()=>makeDraft('engine',0,1,''));assert.throws(()=>makeDraft('maintenance',1,101,''));assert.throws(()=>makeDraft('fleet',1,1,'a\nb'))});
+test('wrong ID or empty data',()=>{assert.throws(()=>parseDetail({...m,data:{history:[]}},id));assert.throws(()=>parseDetail({...m,data:{history:[{}]}},'other'))});
+test('safe report path',()=>{assert.equal(reportPath(id),'/api/v1/reports/'+id);assert.throws(()=>reportPath('../secret'))});
+test('display numbers',()=>{assert.equal(displayValue(1.234567),'1.2346');assert.equal(displayValue(false),'false')});
