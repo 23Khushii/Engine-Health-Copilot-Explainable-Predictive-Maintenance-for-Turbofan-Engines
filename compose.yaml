@@ -15,7 +15,7 @@ services:
       - report_data:/app/.aeron
       - copilot_index:/app/.copilot_index
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:8000:8001"
     restart: unless-stopped
   frontend:
     build:

@@ -3,7 +3,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 COPY requirements-lstm-cpu.txt requirements-runtime.txt ./
-RUN python -m pip install -r requirements-lstm-cpu.txt && python -m pip install -r requirements-runtime.txt && python -m pip check
+RUN python -m pip install --upgrade pip
+
+RUN python -m pip install --extra-index-url https://pypi.org/simple -r requirements-lstm-cpu.txt \
+    && python -m pip install -r requirements-runtime.txt \
+    && python -m pip check
+
 COPY src ./src
 COPY configs ./configs
 COPY docs ./docs
