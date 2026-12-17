@@ -1,0 +1,17 @@
+# Direct runtime dependency pins from the committed environment snapshot.
+# Install requirements-lstm-cpu.txt first. Transitive Linux resolution is not locked.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+joblib==1.6.0
+xgboost==2.1.4
+shap==0.48.0
+PyYAML==6.0.4
+fastapi==0.162.5
+uvicorn==0.54.0
+pydantic==2.14.4
+requests==2.34.2
+plotly==7.2.0
+chromadb==1.5.9
+matplotlib==3.10.9

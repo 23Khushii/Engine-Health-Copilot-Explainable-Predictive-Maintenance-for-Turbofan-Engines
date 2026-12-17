@@ -1,0 +1,32 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/backend.Dockerfile
+    environment:
+      AERON_OLLAMA_URL: ${AERON_OLLAMA_URL:-http://host.docker.internal:11434}
+      AERON_LLM_EVIDENCE: ${AERON_LLM_EVIDENCE:-0}
+      AERON_REPORT_DB: /app/.aeron/reports.sqlite3
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+      - ./models:/app/models:ro
+      - report_data:/app/.aeron
+      - copilot_index:/app/.copilot_index
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/frontend.Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+    restart: unless-stopped
+volumes:
+  report_data:
+  copilot_index:

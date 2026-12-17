@@ -1,6 +1,7 @@
 """Local semantic retrieval with a content-addressed Chroma index."""
 import hashlib
 import json
+import os
 import math
 import urllib.request
 from pathlib import Path
@@ -20,7 +21,7 @@ def load_chunks(path=ROOT/'knowledge_chunks.jsonl'):
 def embed(texts, query=False):
     prefix = 'search_query: ' if query else 'search_document: '
     payload = {'model':MODEL,'input':[prefix+t for t in texts], 'truncate':False}
-    req = urllib.request.Request('http://127.0.0.1:11434/api/embed',json.dumps(payload).encode(),{'Content-Type':'application/json'})
+    req = urllib.request.Request(os.environ.get('AERON_OLLAMA_URL', 'http://127.0.0.1:11434').rstrip('/') + '/api/embed',json.dumps(payload).encode(),{'Content-Type':'application/json'})
     with urllib.request.urlopen(req,timeout=180) as response:
         vectors = json.load(response)['embeddings']
     if len(vectors)!=len(texts) or any(len(v)!=768 or not all(math.isfinite(x) for x in v) or not any(v) for v in vectors):

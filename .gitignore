@@ -156,3 +156,9 @@ coverage.xml
 
 /.aeron/
 /phase6_report_centre.zip
+
+# Deployment local state and archives
+/phase*.zip
+/frontend/.test-build/
+/.venv-deploy/
+/.env.local

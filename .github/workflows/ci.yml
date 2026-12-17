@@ -1,0 +1,45 @@
+name: AERON checks
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python -m pip install -r requirements-lstm-cpu.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip check
+      - run: >-
+          python -m pytest -q tests/test_deployment.py tests/test_api_batch1.py
+          tests/test_api_reports.py tests/test_api_sensors.py tests/test_copilot_v2.py
+          tests/test_phase67.py tests/test_portable_sequence.py tests/test_metrics.py
+      - run: python scripts/deployment_preflight.py --benchmark-only
+  docker-build:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker compose build

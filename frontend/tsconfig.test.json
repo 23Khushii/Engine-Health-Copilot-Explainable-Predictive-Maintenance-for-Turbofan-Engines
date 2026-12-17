@@ -15,6 +15,7 @@
     "src/copilot.ts",
     "src/reports.ts",
     "src/guide.ts",
-    "src/benchmark.ts"
+    "src/benchmark.ts",
+    "src/identity.ts"
   ]
 }

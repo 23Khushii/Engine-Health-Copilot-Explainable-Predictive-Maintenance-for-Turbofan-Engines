@@ -1,0 +1,9 @@
+-r requirements-runtime.txt
+pytest==9.2.0
+pytest-cov==7.1.0
+httpx==0.29.0
+optuna==4.2.1
+seaborn==0.13.2
+streamlit==1.65.0
+ipykernel==7.3.0
+onnxruntime==1.23.2
