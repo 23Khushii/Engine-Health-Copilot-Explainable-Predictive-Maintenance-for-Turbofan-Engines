@@ -1,4 +1,4 @@
-services:
+﻿services:
   backend:
     build:
       context: .
@@ -15,7 +15,7 @@ services:
       - report_data:/app/.aeron
       - copilot_index:/app/.copilot_index
     ports:
-      - "127.0.0.1:8000:8001"
+      - "127.0.0.1:8001:8000"
     restart: unless-stopped
   frontend:
     build:
@@ -30,3 +30,4 @@ services:
 volumes:
   report_data:
   copilot_index:
+
